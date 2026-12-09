@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Absolute Notepad++ NVDA Add-on</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    padding: 20px;
+    background-color: #f4f4f4;
+}
+.container {
+    max-width: 800px;
+    margin: auto;
+    background: #fff;
+    padding: 20px 40px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+h1, h2, h3 {
+    text-align: center;
+}
+b {
+    font-weight: bold;
+}
+.section {
+    margin-bottom: 30px;
+}
+.nvda-logo {
+    display: block;
+    margin: 0 auto 20px;
+    width: 120px;
+    height: auto;
+}
+.hotkey {
+    background: #f8f9fa;
+    border-left: 4px solid #3498db;
+    padding: 15px;
+    margin: 15px 0;
+    border-radius: 0 4px 4px 0;
+}
+.tap-explanation {
+    background: #e8f4fc;
+    padding: 15px;
+    border-radius: 5px;
+    margin: 10px 0;
+}
+.feature-item {
+    margin: 15px 0;
+    padding-left: 10px;
+}
+.note {
+    background: #fff3cd;
+    border-left: 4px solid #ffc107;
+    padding: 12px;
+    margin: 15px 0;
+    border-radius: 0 4px 4px 0;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<div class="section">
+    <img src="https://www.nvaccess.org/files/nvda/documentation/userGuide/images/nvda.ico" alt="NVDA Logo" class="nvda-logo">
+    <h1>Absolute Notepad++</h1>
+    <br>
+    <p style="text-align: center;">Notepad++ made fast, spoken and effortless: numbered bookmarks, remembered positions, automatic saving and Thai word movement.</p>
+</div>
+<br>
+<div class="section">
+    <p style="text-align: center;"><b>author:</b> chai chaimee</p>
+    <p style="text-align: center;"><b>url:</b> https://github.com/chaichaimee/AbsoluteNotepadPlusPlus</p>
+</div>
+<br>
+
+<div class="section">
+<h2>Introduction</h2>
+<br>
+<p>Absolute Notepad++ makes Notepad++ comfortable to use with NVDA. It stops NVDA from freezing when you open files, tells you which bookmark you are on, remembers where you stopped reading in every file and takes you back there when you reopen it, saves your work for you, and lets you move word by word through Thai and Chinese, Japanese and Korean text.</p>
+<br>
+<p>It also reports your line number, indent level and column on request, switches between several Notepad++ windows with one key, and gives you a single menu and a settings page to turn each feature on or off.</p>
+<br>
+<p>All of its keys work only while Notepad++ has focus.</p>
+</div>
+<br>
+
+<div class="section">
+<h2>Hot Keys</h2>
+<br>
+
+<div class="hotkey">
+<b>Alt+Windows+P</b><br>
+Single Tap : Open the Absolute Notepad++ menu<br>
+Double Tap : Open the Absolute Notepad++ settings
+</div>
+
+<div class="hotkey">
+<b>Alt+`</b><br>
+Switch to the next Notepad++ window
+</div>
+
+<div class="hotkey">
+<b>Alt+Shift+`</b><br>
+Switch to the previous Notepad++ window
+</div>
+
+<div class="hotkey">
+<b>Ctrl+F2</b><br>
+Toggle a bookmark on the current line and hear its number
+</div>
+
+<div class="hotkey">
+<b>F2</b><br>
+Go to the next bookmark and hear its number or its line
+</div>
+
+<div class="hotkey">
+<b>Shift+F2</b><br>
+Go to the previous bookmark and hear its number or its line
+</div>
+
+<div class="hotkey">
+<b>Ctrl+Right Arrow</b><br>
+Move to the next word, splitting Thai and CJK text (when enabled)
+</div>
+
+<div class="hotkey">
+<b>Ctrl+Left Arrow</b><br>
+Move to the previous word, splitting Thai and CJK text (when enabled)
+</div>
+
+<div class="hotkey">
+<b>Numpad 9 (desktop keyboard layout) or NVDA+Down Arrow (laptop keyboard layout)</b><br>
+Move the review cursor to the next line, including a blank last line
+</div>
+
+<div class="hotkey">
+<b>Alt+F4, Ctrl+F4, Ctrl+W, Ctrl+Shift+W</b><br>
+Save the current file, then close
+</div>
+
+<div class="hotkey">
+<b>Unassigned commands</b><br>
+Says the line number<br>
+Says the indent level<br>
+Says the column<br>
+Says line number, indent level and column<br>
+<br>
+These four commands have no key by default. Assign your own keys to them in NVDA's Input Gestures dialog, under the category "Absolute Notepad++".
+</div>
+</div>
+<br>
+
+<div class="section">
+<h2>Features</h2>
+<br>
+
+<div class="feature-item">
+<h3>The Menu and the Settings</h3>
+<br>
+<p>Press <b>Alt+Windows+P</b> once to open a small menu. It lists every on/off feature with its current state, for example "Say bookmarks on" or "Mouse tracking off", and a Settings item at the end. Press <b>Alt+Windows+P</b> twice to go straight to the settings page instead. The same page is also available in NVDA's own settings dialog under "Absolute Notepad++".</p>
+<br>
+<p>The menu contains these items, in this order: Say line number, Say indent level, Say column, Say bookmarks, Say tab number on switch, Mouse tracking, Say new tab when closing a tab, Move by word in Thai and CJK, Fix last blank line, Remember last position, Save when closing, Keep newest tab only, Each file in its own window, Fix slow file open, and Settings.</p>
+<br>
+<p><b>How to use the menu:</b></p>
+<ol>
+<li>Press Alt+Windows+P once while you are in Notepad++.</li>
+<li>Use Up Arrow and Down Arrow to move through the items. Home goes to the first item and End goes to the last. Moving past either end wraps around.</li>
+<li>Press Enter on an item to switch it. NVDA announces the new state, for example "Fix last blank line off", and focus returns to Notepad++.</li>
+<li>Press Enter on Settings to open the settings page, or press Escape to close the menu without changing anything.</li>
+</ol>
+<br>
+<p>Settings are saved automatically in your NVDA configuration folder and are kept between sessions.</p>
+</div>
+<br>
+
+<div class="feature-item">
+<h3>Fix Slow File Open</h3>
+<br>
+<p>Notepad++ can make NVDA freeze for a while when a large file is loading. With this option on, NVDA no longer asks Notepad++ to answer accessibility queries that it cannot use anyway, so opening files stays smooth. It is on by default. If you turn it off, NVDA goes back to its normal behavior.</p>
+</div>
+<br>
+
+<div class="feature-item">
+<h3>Numbered Bookmarks</h3>
+<br>
+<p>Notepad++ bookmarks are normally silent. With "Say bookmarks" on, you hear exactly what happened. The number of a bookmark is its place among all bookmarked lines in the file, counting from the top.</p>
+<br>
+<p><b>Example:</b> You have bookmarks on lines 5, 20 and 40. Pressing F2 from the top lands on line 5 and you hear "Bookmark 1". The next F2 says "Bookmark 2", and so on.</p>
+<br>
+<p><b>How it works:</b></p>
+<ol>
+<li>Press <b>Ctrl+F2</b> on a line. NVDA says "Bookmark 3" when the bookmark is added, or "Bookmark 3 removed" when you take it off again.</li>
+<li>Press <b>F2</b> to jump to the next bookmark or <b>Shift+F2</b> to jump to the previous one.</li>
+<li>On arrival you hear either the bookmark number or the text of the line. Choose which one with "On jump, say" in the settings: "Bookmark number" or "Line text".</li>
+</ol>
+<br>
+<p>If the number cannot be worked out, NVDA says "Bookmark added", "Bookmark removed" or "Bookmark toggled". When "Say bookmarks" is off, the keys behave exactly as Notepad++ normally does. The "On jump, say" choice is available only while "Say bookmarks" is on.</p>
+</div>
+<br>
+
+<div class="feature-item">
+<h3>Remember Last Position</h3>
+<br>
+<p>The add-on keeps track of where your cursor was in each saved file. When you open that file again, or switch back to its tab, the cursor jumps to the place where you left off and NVDA says, for example, "Returned to line 128". Up to 500 files are remembered, and the oldest ones are forgotten first. New files that have no name yet, such as "new 1", are not remembered.</p>
+<br>
+<p>A saved position is used only when the cursor is still at the very start of the file, so it never moves you away from a place you have already chosen.</p>
+<br>
+<p><b>Options (all in the "Last position" group of the settings):</b></p>
+<ol>
+<li><b>Remember last position:</b> turns the feature on or off.</li>
+<li><b>On open, say:</b> "Line number" announces "Returned to line N". "Nothing" jumps silently.</li>
+<li><b>Say first line on open:</b> when on, NVDA reads the first line of the file as usual and then jumps. When off, the jump happens first, so NVDA reads the line you returned to instead of the first line.</li>
+<li><b>Skip if Notepad++ keeps its session:</b> when Notepad++ is already set to restore your last session or to use snapshot backup, it brings the cursor back by itself. With this option on, the add-on steps aside and does not interfere.</li>
+</ol>
+</div>
+<br>
+
+<div class="feature-item">
+<h3>Automatic Saving</h3>
+<br>
+<p>Two options protect your work. Both save only files that already have a name and have unsaved changes. A new file that has not been named yet is never saved for you.</p>
+<br>
+<p><b>Save when closing</b> (on by default)</p>
+<ol>
+<li>When you close with <b>Alt+F4</b>, <b>Ctrl+F4</b>, <b>Ctrl+W</b> or <b>Ctrl+Shift+W</b>, the current file is saved first and then the close command is sent.</li>
+<li>If Notepad++ still shows its "Save" question for a named file, the add-on answers Yes for you. If that does not work, NVDA announces the question so you can answer it yourself.</li>
+</ol>
+<br>
+<p><b>Save every few minutes</b> (off by default)</p>
+<ol>
+<li>Open the settings with Alt+Windows+P pressed twice.</li>
+<li>In the "Saving" group, tick "Save every few minutes".</li>
+<li>Choose how often with "Minutes": 1, 2, 3, 5, 10, 15 or 30.</li>
+<li>Press OK. The current file is now saved at that interval. If a dialog is open at that moment, the save is simply tried again a little later.</li>
+</ol>
+</div>
+<br>
+
+<div class="feature-item">
+<h3>Keep Newest Tab Only</h3>
+<br>
+<p>When this option is on, every time a different saved file comes into view, Notepad++'s own "Close All But Current" command is run, so that only the file you just opened stays in the tab bar. It is on by default. Turn it off in the menu or in the "Tabs" group of the settings if you prefer to keep many tabs open.</p>
+</div>
+<br>
+
+<div class="feature-item">
+<h3>Each File in Its Own Window</h3>
+<br>
+<p>This option makes Notepad++ open every file in a separate window instead of a new tab. Notepad++ saves its settings when it closes, so the change is written to its configuration after Notepad++ has exited.</p>
+<br>
+<p><b>How to use it:</b></p>
+<ol>
+<li>Turn on "Each file in its own window" in the "Tabs" group of the settings, or in the menu.</li>
+<li>Close Notepad++ completely.</li>
+<li>Start Notepad++ again. Each file you open now gets its own window.</li>
+<li>To go back, turn the option off and close Notepad++ again. The add-on then restores the normal single-window behavior.</li>
+</ol>
+</div>
+<br>
+
+<div class="feature-item">
+<h3>Switching Between Notepad++ Windows</h3>
+<br>
+<p>With several Notepad++ windows open, press <b>Alt+`</b> to move to the next one and <b>Alt+Shift+`</b> to move to the previous one. Minimized windows are restored. If only one window is open, NVDA says "No other Notepad++ window".</p>
+</div>
+<br>
+
+<div class="feature-item">
+<h3>Spoken Tab Information</h3>
+<br>
+<p><b>Say tab number on switch:</b> when you change to another file, NVDA says its position, for example "Tab 2 of 5".</p>
+<br>
+<p><b>Say new tab when closing a tab:</b> after you close a file with Ctrl+F4, Ctrl+W or Ctrl+Shift+W, NVDA tells you where you landed, for example "Now on notes.txt, tab 1 of 4". If the tab number cannot be read, you hear only the file name.</p>
+<br>
+<p>Both options are off by default.</p>
+</div>
+<br>
+
+<div class="feature-item">
+<h3>Line, Indent and Column Information</h3>
+<br>
+<p>Three options let NVDA tell you where you are in the text: "Say line number", "Say indent level" and "Say column". They are off by default.</p>
+<br>
+<p><b>Automatic announcements:</b> when any of them is on, NVDA announces the chosen details each time the cursor arrives on a different line, for example "line 42, indent 2, column 5". If a line has no indentation you hear "no indent". The indent level is the indentation of the line divided by Notepad++'s indent width.</p>
+<br>
+<p><b>On request:</b> the four unassigned commands under "Absolute Notepad++" in Input Gestures say the line number, the indent level, the column, or all three together at any time. If the information cannot be read, you hear "Not available".</p>
+<br>
+<p><b>How to assign a key:</b></p>
+<ol>
+<li>Open NVDA menu, Preferences, Input Gestures.</li>
+<li>Find the category "Absolute Notepad++".</li>
+<li>Select "Says line number, indent level and column" (or any of the other three).</li>
+<li>Press Add, then press the key you want to use.</li>
+<li>Press OK.</li>
+</ol>
+</div>
+<br>
+
+<div class="feature-item">
+<h3>Mouse Tracking</h3>
+<br>
+<p>Notepad++ can behave badly when NVDA reads text under the mouse. By default, mouse movement is therefore not spoken inside Notepad++. Turn on "Mouse tracking" in the menu or in the "Announcements" group of the settings if you want NVDA to read text under the mouse pointer.</p>
+</div>
+<br>
+
+<div class="feature-item">
+<h3>Move by Word in Thai and CJK</h3>
+<br>
+<p>Normally Ctrl+Left Arrow and Ctrl+Right Arrow cannot find word boundaries in Thai, Chinese, Japanese or Korean, because these languages are written without spaces between words. With "Move by word in Thai and CJK" on, the add-on uses the word breaking data that comes with Windows to find real words.</p>
+<br>
+<p><b>How it works:</b></p>
+<ol>
+<li>Turn on "Move by word in Thai and CJK" in the menu or in the first group of the settings.</li>
+<li>Press <b>Ctrl+Right Arrow</b> or <b>Ctrl+Left Arrow</b>. The cursor jumps to the start of the next or previous word and NVDA speaks that word.</li>
+<li>At the end or start of a line, the cursor continues to the first word of the next line or the last word of the previous line.</li>
+<li>On an empty position you hear "Blank", or "End of line" when you reach the end of a line.</li>
+</ol>
+<br>
+<p>If Windows word breaking data for Thai is not available on the computer, or the feature is turned off, the keys work as normal. This option is off by default.</p>
+</div>
+<br>
+
+<div class="feature-item">
+<h3>Fix Last Blank Line</h3>
+<br>
+<p>When a file ends with an empty line, NVDA's review cursor normally refuses to step from the last line of text onto that empty line. With this option on (the default), pressing <b>Numpad 9</b> on a desktop layout, or <b>NVDA+Down Arrow</b> on a laptop layout, moves the review cursor onto the blank last line and NVDA reads it. In every other situation the key does its normal job of moving the review cursor to the next line.</p>
+</div>
+<br>
+
+<div class="feature-item">
+<h3>Settings Page at a Glance</h3>
+<br>
+<p>The settings page groups everything in one place:</p>
+<br>
+<p><b>General:</b> Fix slow file open, Fix last blank line, Move by word in Thai and CJK.</p>
+<p><b>Bookmarks:</b> Say bookmarks, On jump say (Bookmark number or Line text).</p>
+<p><b>Last position:</b> Remember last position, On open say (Line number or Nothing), Say first line on open, Skip if Notepad++ keeps its session.</p>
+<p><b>Saving:</b> Save when closing, Save every few minutes, Minutes.</p>
+<p><b>Tabs:</b> Keep newest tab only, Each file in its own window.</p>
+<p><b>Announcements:</b> Say new tab when closing a tab, Say tab number on switch, Say line number, Say indent level, Say column, Mouse tracking.</p>
+<br>
+<p>Options that depend on another option are dimmed until that option is ticked.</p>
+</div>
+
+</div>
+
+<br><br>
+<h2>Support Me</h2>
+    <p>If this tool has made your life easier, consider fueling the next update with a small donation.</p>
+<br>
+<p>
+  <a href="https://buy.stripe.com/dRm9AU1xQ3Ds22N6VK1VK01">
+    <img src="https://img.shields.io/badge/Donate-Support%20Me-blue?style=for-the-badge&logo=stripe" alt="Support me">
+  </a>
+</p>
+<br>
+<p>Your support means the world. Let's build something great together</p>
+<br>
+  <div class="footer-note">
+<p>&copy; 2026 Chai Chaimee NVDA Add-on Released under GNU GPL</p>
+</div>
+
+</div> <!-- End container -->
+</body>
+</html>
