@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>AbsoluteNotepadPlusPlus NVDA-Erweiterung</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    padding: 20px;
+    background-color: #f4f4f4;
+}
+.container {
+    max-width: 800px;
+    margin: auto;
+    background: #fff;
+    padding: 20px 40px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+h1, h2, h3 {
+    text-align: center;
+}
+b {
+    font-weight: bold;
+}
+.section {
+    margin-bottom: 30px;
+}
+.nvda-logo {
+    display: block;
+    margin: 0 auto 20px;
+    width: 120px;
+    height: auto;
+}
+.hotkey {
+    background: #f8f9fa;
+    border-left: 4px solid #3498db;
+    padding: 15px;
+    margin: 15px 0;
+    border-radius: 0 4px 4px 0;
+}
+.tap-explanation {
+    background: #e8f4fc;
+    padding: 15px;
+    border-radius: 5px;
+    margin: 10px 0;
+}
+.feature-item {
+    margin: 15px 0;
+    padding-left: 10px;
+}
+.note {
+    background: #fff3cd;
+    border-left: 4px solid #ffc107;
+    padding: 12px;
+    margin: 15px 0;
+    border-radius: 0 4px 4px 0;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<div class="section">
+    <img src="https://www.nvaccess.org/files/nvda/documentation/userGuide/images/nvda.ico" alt="NVDA-Logo" class="nvda-logo">
+    <h1>AbsoluteNotepadPlusPlus</h1>
+    <br>
+    <p style="text-align: center;">Notepad++ schnell, anschaulich und mühelos nutzbar: nummerierte Lesezeichen, gemerkte Positionen, automatisches Speichern und wortweise Navigation im Thai.</p>
+</div>
+<br>
+<div class="section">
+    <p style="text-align: center;"><b>Autor:</b> chai chaimee</p>
+    <p style="text-align: center;"><b>URL:</b> https://github.com/chaichaimee/AbsoluteNotepadPlusPlus</p>
+</div>
+<br>
+
+<div class="section">
+<h2>Einführung</h2>
+<br>
+<p>Absolute Notepad++ macht Notepad++ schneller und angenehmer in der Bedienung mit NVDA. Es verhindert, dass NVDA beim Öffnen von Dateien einfriert, sagt die Nummer jedes Lesezeichens an, bestätigt Zeilenbefehle wie Duplizieren, Ausschneiden und Verschieben, merkt sich die letzte Leseposition in jeder Datei, speichert Ihre Arbeit automatisch und hält Ihre Registerkarten übersichtlich.</p>
+<br>
+<p>Außerdem können Sie sich wortweise durch thailändischen, chinesischen, japanischen und koreanischen Text bewegen und von Satz zu Satz springen. Alles lässt sich über ein Schnellmenü oder eine Einstellungsseite ein- oder ausschalten, sodass die Erweiterung genau so arbeitet, wie Sie es wünschen.</p>
+<br>
+<p>Die Erweiterung funktioniert nur, solange Notepad++ den Fokus hat. In allen anderen Programmen bewirken ihre Tastenkombinationen nichts.</p>
+</div>
+<br>
+
+<div class="section">
+<h2>Tastenkombinationen</h2>
+<br>
+
+<div class="hotkey">
+<b>Alt+Windows+P</b><br>
+Einmal drücken : Öffnet das Menü von Absolute Notepad++<br>
+Zweimal drücken : Schaltet die Erweiterung ein oder aus<br>
+Dreimal drücken : Öffnet die Einstellungen der Erweiterung
+</div>
+
+<div class="hotkey">
+<b>Alt+`</b><br>
+Wechselt zum nächsten Notepad++-Fenster
+</div>
+
+<div class="hotkey">
+<b>Alt+Shift+`</b><br>
+Wechselt zum vorherigen Notepad++-Fenster
+</div>
+
+<div class="hotkey">
+<b>Strg+F2</b><br>
+Fügt in der aktuellen Zeile ein Lesezeichen hinzu oder entfernt es und sagt dessen Nummer an
+</div>
+
+<div class="hotkey">
+<b>F2</b><br>
+Springt zum nächsten Lesezeichen und sagt dessen Nummer oder Zeile an
+</div>
+
+<div class="hotkey">
+<b>Umschalt+F2</b><br>
+Springt zum vorherigen Lesezeichen und sagt dessen Nummer oder Zeile an
+</div>
+
+<div class="hotkey">
+<b>Strg+Pfeil rechts</b><br>
+Bewegt zum nächsten Wort und trennt dabei Thai- und CJK-Text (wenn aktiviert)<br>
+Zweimal hintereinander gedrückt : Springt zum nächsten Satz
+</div>
+
+<div class="hotkey">
+<b>Strg+Pfeil links</b><br>
+Bewegt zum vorherigen Wort und trennt dabei Thai- und CJK-Text (wenn aktiviert)<br>
+Zweimal hintereinander gedrückt : Springt zum vorherigen Satz
+</div>
+
+<div class="hotkey">
+<b>Ziffernblock 9 (Desktop-Tastaturbelegung) oder NVDA+Pfeil runter (Laptop-Tastaturbelegung)</b><br>
+Bewegt den Lesecursor in die nächste Zeile, einschließlich einer leeren letzten Zeile
+</div>
+
+<div class="hotkey">
+<b>Strg+D</b><br>
+Dupliziert die Zeile oder Auswahl und sagt „Dupliziert“ („Duplicated“) an
+</div>
+
+<div class="hotkey">
+<b>Strg+L</b><br>
+Schneidet die aktuelle Zeile aus und sagt „Zeile ausgeschnitten“ („Line cut“) an
+</div>
+
+<div class="hotkey">
+<b>Strg+Umschalt+L</b><br>
+Löscht die aktuelle Zeile und sagt „Zeile gelöscht“ („Line deleted“) an
+</div>
+
+<div class="hotkey">
+<b>Strg+T</b><br>
+Vertauscht die aktuelle Zeile mit der vorherigen Zeile und sagt „Zeile mit vorheriger vertauscht“ („Line swapped with previous“) an
+</div>
+
+<div class="hotkey">
+<b>Strg+Umschalt+Pfeil hoch</b><br>
+Verschiebt die Zeile nach oben und sagt „Zeile nach oben verschoben“ („Line moved up“) an
+</div>
+
+<div class="hotkey">
+<b>Strg+Umschalt+Pfeil runter</b><br>
+Verschiebt die Zeile nach unten und sagt „Zeile nach unten verschoben“ („Line moved down“) an
+</div>
+
+<div class="hotkey">
+<b>Alt+F4, Strg+F4, Strg+W, Strg+Umschalt+W</b><br>
+Speichert die aktuelle Datei und schließt sie anschließend
+</div>
+
+<div class="hotkey">
+<b>Befehle ohne Tastenkombination</b><br>
+Zeilennummer ansagen<br>
+Einrückungsebene ansagen<br>
+Spalte ansagen<br>
+Zeilennummer, Einrückungsebene und Spalte ansagen<br>
+<br>
+Weisen Sie jedem dieser Befehle im Dialog „Eingabegesten“ von NVDA unter der Kategorie „Absolute Notepad++“ eine Taste zu.
+</div>
+</div>
+<br>
+
+<div class="section">
+<h2>Funktionen</h2>
+<br>
+
+<div class="feature-item">
+<h3>Schnellmenü</h3>
+<br>
+<p>Drücken Sie einmal Alt+Windows+P, um eine kleine Liste von Schaltern zu öffnen. Jeder Eintrag wird mit seinem aktuellen Zustand angesagt, zum Beispiel „Lesezeichen ansagen ein“.</p>
+<br>
+<p>Die Liste enthält in dieser Reihenfolge: Absolute Notepad++, Zeilennummer ansagen, Einrückungsebene ansagen, Spalte ansagen, Lesezeichen ansagen, Zeilenbefehle ansagen, Registerkartennummer beim Wechseln ansagen, Mausverfolgung, Neue Registerkarte beim Schließen einer Registerkarte ansagen, Wortweise in Thai und CJK bewegen, Letzte Leerzeile korrigieren, Letzte Position merken, Beim Schließen speichern, Nur neueste Registerkarte behalten, Jede Datei in eigenem Fenster, Langsames Öffnen von Dateien beheben und Einstellungen.</p>
+<br>
+<p><b>So verwenden Sie es:</b></p>
+<ol>
+<li>Drücken Sie einmal Alt+Windows+P. Das Menü öffnet sich beim ersten Eintrag.</li>
+<li>Drücken Sie Pfeil hoch oder Pfeil runter, um durch die Einträge zu navigieren. Pos1 springt zum ersten Eintrag und Ende zum letzten.</li>
+<li>Drücken Sie Eingabe, um den gewählten Schalter umzuschalten. NVDA sagt den neuen Zustand an, zum Beispiel „Mausverfolgung ein“, und Sie kehren zu Notepad++ zurück.</li>
+<li>Wählen Sie „Einstellungen“ und drücken Sie Eingabe, um stattdessen die Einstellungen der Erweiterung zu öffnen.</li>
+<li>Drücken Sie Escape, um das Menü zu schließen, ohne etwas zu ändern.</li>
+</ol>
+</div>
+<br>
+
+<div class="feature-item">
+<h3>Erweiterung ein- und ausschalten</h3>
+<br>
+<p>Drücken Sie zweimal Alt+Windows+P, um die gesamte Erweiterung auszuschalten. NVDA sagt „Absolute Notepad++ aus“ und Notepad++ verhält sich mit NVDA wie gewohnt. Drücken Sie dieselbe Taste erneut zweimal, um „Absolute Notepad++ ein“ zu hören und alle Funktionen wieder zu aktivieren. Dies ist die einzige Taste, die aktiv bleibt, solange die Erweiterung ausgeschaltet ist.</p>
+</div>
+<br>
+
+<div class="feature-item">
+<h3>Langsames Öffnen von Dateien beheben</h3>
+<br>
+<p>Während Notepad++ eine große Datei lädt, kann NVDA einfrieren, weil es Notepad++ ständig nach Informationen fragt, die es nicht liefern kann. Ist diese Option aktiviert, fragt NVDA nicht mehr nach und das Einfrieren beim Öffnen von Dateien tritt nicht mehr auf. Diese Option ist standardmäßig aktiviert.</p>
+</div>
+<br>
+
+<div class="feature-item">
+<h3>Lesezeichennummern</h3>
+<br>
+<p>Lesezeichen werden nach ihrer Reihenfolge in der Datei von oben nach unten nummeriert. Die erste markierte Zeile ist Lesezeichen 1, die nächste Lesezeichen 2 und so weiter.</p>
+<br>
+<p><b>Beispiel:</b> Eine Datei hat Lesezeichen in den Zeilen 4, 10 und 30. Wenn Sie in Zeile 4 F2 drücken, gelangen Sie zu Zeile 10 und NVDA sagt „Lesezeichen 2“.</p>
+<br>
+<ol>
+<li>Gehen Sie zu einer Zeile und drücken Sie Strg+F2. NVDA sagt „Lesezeichen“ gefolgt von seiner Nummer, zum Beispiel „Lesezeichen 3“.</li>
+<li>Drücken Sie in derselben Zeile erneut Strg+F2, um das Lesezeichen zu entfernen. NVDA sagt zum Beispiel „Lesezeichen 3 entfernt“.</li>
+<li>Drücken Sie F2, um zum nächsten Lesezeichen zu gehen, oder Umschalt+F2, um zum vorherigen zu gehen.</li>
+<li>Nach dem Sprung sagt NVDA die Lesezeichennummer an oder liest den Text der Zeile vor – je nach Einstellung unter „Beim Springen ansagen“.</li>
+</ol>
+<br>
+<p>Kann NVDA die Nummer nicht ermitteln, sagt es stattdessen „Lesezeichen hinzugefügt“, „Lesezeichen entfernt“ oder „Lesezeichen umgeschaltet“. Mit der Option „Lesezeichen ansagen“ schalten Sie diese Ansagen insgesamt ein oder aus; ist sie aus, funktionieren die Tasten wie gewohnt in Notepad++.</p>
+</div>
+<br>
+
+<div class="feature-item">
+<h3>Zeilenbefehle</h3>
+<br>
+<p>Zeilenbefehle in Notepad++ sind stumm. Ist „Zeilenbefehle ansagen“ aktiviert, bestätigt NVDA jeden einzelnen:</p>
+<br>
+<p>Strg+D sagt „Dupliziert“.<br>
+Strg+L sagt „Zeile ausgeschnitten“.<br>
+Strg+Umschalt+L sagt „Zeile gelöscht“.<br>
+Strg+T sagt „Zeile mit vorheriger vertauscht“.<br>
+Strg+Umschalt+Pfeil hoch sagt „Zeile nach oben verschoben“.<br>
+Strg+Umschalt+Pfeil runter sagt „Zeile nach unten verschoben“.</p>
+<br>
+<p>Wenn eine Zeile nicht weiter verschoben werden kann, weil sie bereits die erste oder letzte Zeile ist, sagt NVDA „Kann nicht verschoben werden“. Diese Option ist standardmäßig aktiviert.</p>
+</div>
+<br>
+
+<div class="feature-item">
+<h3>Letzte Position merken</h3>
+<br>
+<p>Die Erweiterung merkt sich die Cursorposition jeder gespeicherten Datei. Wenn Sie dieselbe Datei erneut öffnen, kehrt der Cursor an die Stelle zurück, an der Sie aufgehört haben, und NVDA sagt „Zurückgekehrt zu Zeile“ gefolgt von der Zeilennummer.</p>
+<br>
+<p>Unbenannte Dateien wie „neu 1“ werden nicht gemerkt. Die Erweiterung speichert die Positionen der 500 zuletzt verwendeten Dateien.</p>
+<br>
+<p>Zugehörige Optionen in der Gruppe „Letzte Position“:</p>
+<ul>
+<li><b>Letzte Position merken:</b> Schaltet die Funktion ein oder aus.</li>
+<li><b>Beim Öffnen ansagen:</b> Wählen Sie „Zeilennummer“, um „Zurückgekehrt zu Zeile“ zu hören, oder „Nichts“, um stumm zu bleiben.</li>
+<li><b>Erste Zeile beim Öffnen ansagen:</b> Wenn aktiviert, liest NVDA zuerst die erste Zeile und bewegt sich dann an Ihre gemerkte Position. Wenn deaktiviert, bewegt sich zuerst der Cursor und NVDA liest die gemerkte Zeile.</li>
+<li><b>Überspringen, wenn Notepad++ seine Sitzung beibehält:</b> Wenn Notepad++ Ihre letzte Sitzung oder Momentaufnahme bereits selbst wiederherstellt, hält sich die Erweiterung zurück.</li>
+</ul>
+</div>
+<br>
+
+<div class="feature-item">
+<h3>Automatisches Speichern</h3>
+<br>
+<p><b>Beim Schließen speichern</b> (standardmäßig aktiviert): Durch Drücken von Alt+F4, Strg+F4, Strg+W oder Strg+Umschalt+W wird die aktuelle Datei zuerst gespeichert, falls ungespeicherte Änderungen vorliegen, und anschließend geschlossen. Fragt Notepad++ bei einer benannten Datei dennoch „Datei … speichern?“, beantwortet die Erweiterung dies automatisch mit Ja. Funktioniert diese Antwort nicht, gibt NVDA die Frage aus, sodass Sie selbst antworten können. Unbenannte Dateien werden niemals automatisch gespeichert.</p>
+<br>
+<p><b>Alle paar Minuten speichern</b> (standardmäßig deaktiviert): Speichert die aktuelle benannte Datei zeitgesteuert. Wählen Sie das Intervall in Minuten: 1, 2, 3, 5, 10, 15 oder 30. Ist zum fälligen Zeitpunkt ein Dialog geöffnet, versucht es die Erweiterung etwas später erneut.</p>
+</div>
+<br>
+
+<div class="feature-item">
+<h3>Nur neueste Registerkarte behalten</h3>
+<br>
+<p>Ist diese Option aktiviert (Standard), werden jedes Mal, wenn eine Datei angezeigt wird, alle anderen Registerkarten mit dem Notepad++-eigenen Befehl „Alle außer aktuellem Dokument schließen“ geschlossen. Nur die gerade geöffnete Datei bleibt offen.</p>
+</div>
+<br>
+
+<div class="feature-item">
+<h3>Jede Datei in eigenem Fenster</h3>
+<br>
+<p>Diese Option bewirkt, dass Notepad++ jede Datei in einem eigenen Fenster statt in einer neuen Registerkarte öffnet. Verwenden Sie Alt+` und Alt+Umschalt+`, um zwischen den Fenstern zu wechseln.</p>
+<br>
+<ol>
+<li>Aktivieren Sie „Jede Datei in eigenem Fenster“ im Menü oder in den Einstellungen.</li>
+<li>Schließen Sie Notepad++. In diesem Moment ändert die Erweiterung die Konfiguration von Notepad++.</li>
+<li>Starten Sie Notepad++ erneut. Jede Datei, die Sie nun öffnen, erhält ein eigenes Fenster.</li>
+<li>Um zurückzukehren, deaktivieren Sie die Option und schließen Sie Notepad++ erneut. Das ursprüngliche Verhalten kehrt zurück.</li>
+</ol>
+</div>
+<br>
+
+<div class="feature-item">
+<h3>Zwischen Notepad++-Fenstern wechseln</h3>
+<br>
+<p>Alt+` wechselt zum nächsten Notepad++-Fenster und Alt+Umschalt+` zum vorherigen und läuft an den Enden durch. Ist nur ein Notepad++-Fenster geöffnet, sagt NVDA „Kein weiteres Notepad++-Fenster“. Ein minimiertes Fenster wird beim Wechseln wiederhergestellt.</p>
+</div>
+<br>
+
+<div class="feature-item">
+<h3>Gesprochene Registerkarten- und Zeileninformationen</h3>
+<br>
+<p>Diese Optionen befinden sich in der Gruppe „Ansagen“. Alle sind standardmäßig deaktiviert.</p>
+<br>
+<ul>
+<li><b>Neue Registerkarte beim Schließen einer Registerkarte ansagen:</b> Nach dem Schließen einer Registerkarte sagt NVDA zum Beispiel „Jetzt auf notizen.txt, Registerkarte 2 von 5“.</li>
+<li><b>Registerkartennummer beim Wechseln ansagen:</b> Beim Wechseln der Registerkarte sagt NVDA zum Beispiel „Registerkarte 2 von 5“.</li>
+<li><b>Zeilennummer ansagen, Einrückungsebene ansagen, Spalte ansagen:</b> Beim Wechsel in eine neue Zeile sagt NVDA das Gewählte an, zum Beispiel „Zeile 12, Einrückung 2, Spalte 5“. Eine Zeile ohne Einrückung wird als „keine Einrückung“ angesagt.</li>
+<li><b>Mausverfolgung:</b> Wenn deaktiviert, sagt NVDA nicht an, was sich unter dem Mauszeiger in Notepad++ befindet. Das verringert die Wahrscheinlichkeit, dass NVDA mit dem Editor ins Stocken gerät.</li>
+</ul>
+<br>
+<p>Sie können diese Informationen jederzeit auch mit den vier Befehlen abrufen, denen keine Taste zugewiesen ist (siehe Tastenkombinationen).</p>
+</div>
+<br>
+
+<div class="feature-item">
+<h3>Wortweise Navigation in Thai und CJK</h3>
+<br>
+<p>Thailändisch, Chinesisch, Japanisch und Koreanisch werden ohne Leerzeichen geschrieben, sodass Strg+Pfeil rechts und Strg+Pfeil links normalerweise über ganze Wortgruppen springen. Ist „Wortweise in Thai und CJK bewegen“ aktiviert, markiert und spricht jeder Tastendruck genau ein Wort. Diese Option ist standardmäßig deaktiviert.</p>
+<br>
+<ol>
+<li>Aktivieren Sie „Wortweise in Thai und CJK bewegen“ im Menü oder in den Einstellungen.</li>
+<li>Platzieren Sie den Cursor in einer Zeile mit Thai- oder CJK-Text.</li>
+<li>Drücken Sie Strg+Pfeil rechts. Das nächste Wort wird markiert und vorgelesen.</li>
+<li>Drücken Sie weiter, um Wort für Wort voranzugehen. Am Zeilenende wird das erste Wort der nächsten Zeile markiert. Strg+Pfeil links funktioniert genauso in die Gegenrichtung.</li>
+</ol>
+<br>
+<p>Kann die Worttrennung auf Ihrem Computer nicht verwendet werden, verhalten sich die Tasten wie die normale Wortbewegung in Notepad++.</p>
+</div>
+<br>
+
+<div class="feature-item">
+<h3>Satzsprung</h3>
+<br>
+<p>Bei aktivierter Wortbewegung drücken Sie zweimal hintereinander Strg+Pfeil rechts, um zum Anfang des nächsten Satzes zu springen, oder zweimal hintereinander Strg+Pfeil links, um zum Anfang des vorherigen Satzes zu springen. Der Satz wird vorgelesen. Am Zeilenrand setzt sich der Sprung in der Nachbarzeile fort. Dies funktioniert mit der Option „Satzweise springen, wenn Strg+Links/Rechts zweimal gedrückt wird“, die standardmäßig aktiviert ist.</p>
+<br>
+<p>Die Erweiterung prüft die Schreibweise in der Zeile und wählt selbstständig die passenden Regeln:</p>
+<ul>
+<li><b>Sprachen mit Leerzeichen, wie Englisch:</b> Ein Satz endet bei ., ! oder ? gefolgt von einem Leerzeichen. Ein Punkt beendet einen Satz nicht nach einer Abkürzung (Standardliste: Mr, Ms, Mrs, Dr, St, Prof, Sr, Jr, vs, etc, e.g, i.e), nach einem einzelnen Großbuchstaben oder wenn das nächste Wort mit einem Kleinbuchstaben beginnt.</li>
+<li><b>Thailändisch:</b> Sätze werden durch Leerzeichen getrennt. Ein Abschnitt, der kürzer als zwei Wörter ist, schließt sich dem nächsten an. Höflichkeitsendungen wie ค่ะ und ครับ bleiben beim vorangehenden Satz, und Einleitungen wie คุณคะ und คุณครับ schließen sich dem nachfolgenden Satz an.</li>
+<li><b>Chinesisch, Japanisch und Koreanisch:</b> Ein Satz endet bei 。！？ oder . ! ?.</li>
+</ul>
+<br>
+<p><b>So ändern Sie die Satzregeln:</b></p>
+<ol>
+<li>Öffnen Sie die Einstellungen durch dreimaliges Drücken von Alt+Windows+P und suchen Sie die Gruppe „Satzsprung“.</li>
+<li>Wählen Sie unter „Regeln für“: Sprachen mit Leerzeichen, Thailändisch oder Chinesisch, Japanisch und Koreanisch.</li>
+<li>Bearbeiten Sie die Felder: Satzendzeichen, Nach einem Endzeichen zulässige schließende Zeichen, Abkürzungen, die keinen Satz beenden, Wörter oder Segmente, die sich dem nächsten Satz anschließen, Wörter oder Segmente, die sich dem vorherigen Satz anschließen, sowie die kürzeste Satzlänge in Wörtern oder Zeichen. Die Eingabe von 1 für den kürzesten Satz schaltet das Zusammenführen aus.</li>
+<li>Felder, die für die gewählte Sprache nicht gelten, sind ausgegraut. Jede Sprache behält ihre eigenen Werte.</li>
+<li>Drücken Sie OK zum Speichern.</li>
+</ol>
+</div>
+<br>
+
+<div class="feature-item">
+<h3>Letzte Leerzeile korrigieren</h3>
+<br>
+<p>Endet eine Datei mit einer Leerzeile, kann der Lesecursor sie normalerweise nicht erreichen, weil NVDA den Schritt von der letzten Textzeile auf die Leerzeile verweigert. Ist diese Option aktiviert (Standard), bringt Ziffernblock 9 im Desktop-Layout oder NVDA+Pfeil runter im Laptop-Layout den Lesecursor auf diese letzte Leerzeile und NVDA liest sie vor.</p>
+</div>
+<br>
+
+<div class="feature-item">
+<h3>Einstellungen</h3>
+<br>
+<p>Öffnen Sie die Einstellungen durch dreimaliges Drücken von Alt+Windows+P oder suchen Sie „Absolute Notepad++“ im Dialog „NVDA-Einstellungen“. Die Seite enthält:</p>
+<br>
+<ul>
+<li>Absolute Notepad++ aktivieren</li>
+<li>Langsames Öffnen von Dateien beheben</li>
+<li>Letzte Leerzeile korrigieren (Ziffernblock 9)</li>
+<li>Wortweise in Thai und CJK bewegen (Strg+Links/Rechts)</li>
+<li>Gruppe „Satzsprung“ mit den oben beschriebenen Regeln</li>
+<li>Gruppe „Lesezeichen“: Lesezeichen ansagen und Beim Springen ansagen (Lesezeichennummer oder Zeilentext)</li>
+<li>Zeilenbefehle ansagen</li>
+<li>Gruppe „Letzte Position“: Letzte Position merken, Beim Öffnen ansagen (Zeilennummer oder Nichts), Erste Zeile beim Öffnen ansagen, Überspringen, wenn Notepad++ seine Sitzung beibehält</li>
+<li>Gruppe „Speichern“: Beim Schließen speichern, Alle paar Minuten speichern, Minuten</li>
+<li>Gruppe „Registerkarten“: Nur neueste Registerkarte behalten, Jede Datei in eigenem Fenster</li>
+<li>Gruppe „Ansagen“: Neue Registerkarte beim Schließen einer Registerkarte ansagen, Registerkartennummer beim Wechseln ansagen, Zeilennummer ansagen, Einrückungsebene ansagen, Spalte ansagen, Mausverfolgung</li>
+</ul>
+<br>
+<p>Ihre Einstellungen werden im Ordner „ChaiChaimee“ innerhalb Ihres NVDA-Konfigurationsordners gespeichert.</p>
+</div>
+
+<br><br>
+<h2>Unterstützen</h2>
+    <p>Wenn dieses Werkzeug Ihren Alltag erleichtert hat, erwägen Sie bitte, das nächste Update mit einer kleinen Spende zu unterstützen.</p>
+<br>
+<p>
+  <a href="https://buy.stripe.com/dRm9AU1xQ3Ds22N6VK1VK01">
+    <img src="https://img.shields.io/badge/Donate-Support%20Me-blue?style=for-the-badge&logo=stripe" alt="Unterstützen">
+  </a>
+</p>
+<br>
+<p>Ihre Unterstützung bedeutet mir viel. Lassen Sie uns gemeinsam etwas Großartiges schaffen</p>
+<br>
+  <div class="footer-note">
+<p>&copy; 2026 Chai Chaimee NVDA-Erweiterung Veröffentlicht unter der GNU GPL</p>
+</div>
+
+</div> <!-- End container -->
+</body>
+</html>

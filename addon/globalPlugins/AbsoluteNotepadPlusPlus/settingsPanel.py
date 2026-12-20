@@ -1,11 +1,13 @@
 # settingsPanel.py
 
+import copy
+
 import addonHandler
 import wx
 from gui import guiHelper
 from gui.settingsDialogs import SettingsPanel
 
-from . import settingsStore
+from . import sentenceRules, settingsStore
 
 addonHandler.initTranslation()
 
@@ -15,6 +17,10 @@ class AbsoluteNotepadPlusPlusPanel(SettingsPanel):
 
 	def makeSettings(self, settingsSizer):
 		rootHelper = guiHelper.BoxSizerHelper(self, sizer=settingsSizer)
+		self.addonEnabledCheck = rootHelper.addItem(
+			wx.CheckBox(self, label=_("Enable Absolute Notepad++"))
+		)
+		self.addonEnabledCheck.SetValue(settingsStore.get("addonEnabled"))
 		self.fixSlowOpenCheck = rootHelper.addItem(
 			wx.CheckBox(self, label=_("Fix slow file open"))
 		)
@@ -27,6 +33,8 @@ class AbsoluteNotepadPlusPlusPanel(SettingsPanel):
 			wx.CheckBox(self, label=_("Move by word in Thai and CJK (Ctrl+Left/Right)"))
 		)
 		self.moveByWordCheck.SetValue(settingsStore.get("moveByWordCjk"))
+
+		self._makeSentenceGroup(rootHelper)
 
 		bookmarkSizer = wx.StaticBoxSizer(wx.VERTICAL, self, label=_("Bookmarks"))
 		bookmarkBox = bookmarkSizer.GetStaticBox()
@@ -44,6 +52,9 @@ class AbsoluteNotepadPlusPlusPanel(SettingsPanel):
 		self.bookmarkJumpChoice.SetSelection(
 			settingsStore.CHOICE_VALUES["bookmarkJumpSays"].index(settingsStore.get("bookmarkJumpSays"))
 		)
+
+		self.lineCommandsCheck = rootHelper.addItem(wx.CheckBox(self, label=_("Say line commands")))
+		self.lineCommandsCheck.SetValue(settingsStore.get("sayLineCommands"))
 
 		positionSizer = wx.StaticBoxSizer(wx.VERTICAL, self, label=_("Last position"))
 		positionBox = positionSizer.GetStaticBox()
@@ -126,6 +137,74 @@ class AbsoluteNotepadPlusPlusPanel(SettingsPanel):
 		self.rememberCheck.Bind(wx.EVT_CHECKBOX, self._refreshEnabledState)
 		self._refreshEnabledState()
 
+	def _makeSentenceGroup(self, rootHelper):
+		sentenceSizer = wx.StaticBoxSizer(wx.VERTICAL, self, label=_("Sentence jump"))
+		sentenceBox = sentenceSizer.GetStaticBox()
+		sentenceGroup = guiHelper.BoxSizerHelper(self, sizer=sentenceSizer)
+		rootHelper.addItem(sentenceGroup)
+		self.sentenceJumpCheck = sentenceGroup.addItem(
+			wx.CheckBox(sentenceBox, label=_("Jump by sentence when Ctrl+Left/Right is pressed twice"))
+		)
+		self.sentenceJumpCheck.SetValue(settingsStore.get("sentenceJump"))
+		self.sentenceDraft = copy.deepcopy(settingsStore.get("sentenceRules"))
+		self.sentenceProfiles = sentenceRules.PROFILES
+		self.sentenceProfileChoice = sentenceGroup.addLabeledControl(
+			_("Rules for:"),
+			wx.Choice,
+			choices=[
+				_("Languages with spaces, such as English"),
+				_("Thai"),
+				_("Chinese, Japanese and Korean"),
+			],
+		)
+		self.sentenceProfileChoice.SetSelection(0)
+		self.shownSentenceProfile = self.sentenceProfiles[0]
+		self.sentenceTextControls = {}
+		for name, label in (
+			("breakers", _("Sentence end marks:")),
+			("skippable", _("Closing marks allowed after an end mark:")),
+			("abbreviations", _("Abbreviations that do not end a sentence, separated by spaces:")),
+			("mergeWithNext", _("Words or segments that join the next sentence, separated by spaces:")),
+			("attachToPrevious", _("Words or segments that join the previous sentence, separated by spaces:")),
+		):
+			self.sentenceTextControls[name] = sentenceGroup.addLabeledControl(label, wx.TextCtrl)
+		self.sentenceNumberControls = {}
+		for name, label in (
+			("minWords", _("Shortest sentence in words (1 turns merging off):")),
+			("minCharacters", _("Shortest sentence in characters (1 turns merging off):")),
+		):
+			self.sentenceNumberControls[name] = sentenceGroup.addLabeledControl(
+				label, wx.SpinCtrl, min=1, max=sentenceRules.MAX_COUNT
+			)
+		self._loadSentenceProfile()
+		self.sentenceProfileChoice.Bind(wx.EVT_CHOICE, self._onSentenceProfileChange)
+		self.sentenceJumpCheck.Bind(wx.EVT_CHECKBOX, self._refreshSentenceEnabled)
+
+	def _loadSentenceProfile(self):
+		profile = self.shownSentenceProfile
+		for name, control in {**self.sentenceTextControls, **self.sentenceNumberControls}.items():
+			control.SetValue(self.sentenceDraft[profile][name])
+		self._refreshSentenceEnabled()
+
+	def _refreshSentenceEnabled(self, event=None):
+		jumpOn = self.sentenceJumpCheck.GetValue()
+		activeFields = sentenceRules.FIELDS_BY_PROFILE[self.shownSentenceProfile]
+		self.sentenceProfileChoice.Enable(jumpOn)
+		for name, control in {**self.sentenceTextControls, **self.sentenceNumberControls}.items():
+			control.Enable(jumpOn and name in activeFields)
+
+	def _storeSentenceProfile(self):
+		profileDraft = self.sentenceDraft[self.shownSentenceProfile]
+		for name, control in self.sentenceTextControls.items():
+			profileDraft[name] = control.GetValue()
+		for name, control in self.sentenceNumberControls.items():
+			profileDraft[name] = control.GetValue()
+
+	def _onSentenceProfileChange(self, event):
+		self._storeSentenceProfile()
+		self.shownSentenceProfile = self.sentenceProfiles[self.sentenceProfileChoice.GetSelection()]
+		self._loadSentenceProfile()
+
 	def _refreshEnabledState(self, event=None):
 		self.bookmarkJumpChoice.Enable(self.bookmarkSpeechCheck.GetValue())
 		self.saveMinutesChoice.Enable(self.saveTimedCheck.GetValue())
@@ -134,11 +213,16 @@ class AbsoluteNotepadPlusPlusPanel(SettingsPanel):
 			control.Enable(rememberOn)
 
 	def onSave(self):
+		self._storeSentenceProfile()
 		settingsStore.update({
+			"addonEnabled": self.addonEnabledCheck.GetValue(),
+			"sentenceJump": self.sentenceJumpCheck.GetValue(),
+			"sentenceRules": self.sentenceDraft,
 			"fixSlowOpen": self.fixSlowOpenCheck.GetValue(),
 			"fixLastBlankLine": self.fixLastBlankLineCheck.GetValue(),
 			"moveByWordCjk": self.moveByWordCheck.GetValue(),
 			"bookmarkSpeech": self.bookmarkSpeechCheck.GetValue(),
+			"sayLineCommands": self.lineCommandsCheck.GetValue(),
 			"bookmarkJumpSays": settingsStore.CHOICE_VALUES["bookmarkJumpSays"][
 				self.bookmarkJumpChoice.GetSelection()
 			],

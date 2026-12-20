@@ -1,0 +1,269 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: AbsoluteNotepadPlusPlus 2027.1.0\n"
+"Report-Msgid-Bugs-To: chaicm75@gmail.com\n"
+"POT-Creation-Date: 2026-12-17 11:53+0700\n"
+"PO-Revision-Date: \n"
+"Last-Translator: chaiBot and Malee Yamazaki\n"
+"Language-Team: Japanese\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: ChaiBot Addon\n"
+
+#: settingsPanel.py:166
+msgid "Abbreviations that do not end a sentence, separated by spaces:"
+msgstr "文末で終わらない略語（スペース区切り）:"
+
+#: addonCore.py:33
+#: menuDialog.py:19
+#: settingsPanel.py:16
+# keep-identical
+msgid "Absolute Notepad++"
+msgstr "Absolute Notepad++"
+
+#: addonCore.py:87
+msgid "Absolute Notepad++ off"
+msgstr "Absolute Notepad++ オフ"
+
+#: addonCore.py:87
+msgid "Absolute Notepad++ on"
+msgstr "Absolute Notepad++ オン"
+
+#: settingsPanel.py:118
+msgid "Announcements"
+msgstr "アナウンス"
+
+#: settingsPanel.py:50
+msgid "Bookmark number"
+msgstr "ブックマーク番号"
+
+#: settingsPanel.py:39
+msgid "Bookmarks"
+msgstr "ブックマーク"
+
+#: settingsPanel.py:157
+msgid "Chinese, Japanese and Korean"
+msgstr "中国語、日本語、韓国語"
+
+#: settingsPanel.py:165
+msgid "Closing marks allowed after an end mark:"
+msgstr "終記号の後に許可される閉じマーク:"
+
+#: menuDialog.py:33
+#: settingsPanel.py:114
+msgid "Each file in its own window"
+msgstr "各ファイルを個別のウィンドウで開く"
+
+#: settingsPanel.py:21
+msgid "Enable Absolute Notepad++"
+msgstr "Absolute Notepad++ を有効化"
+
+#: menuDialog.py:29
+msgid "Fix last blank line"
+msgstr "最後の空行を修正"
+
+#: settingsPanel.py:29
+msgid "Fix last blank line (numpad 9)"
+msgstr "最後の空行を修正 (テンキーの9)"
+
+#: menuDialog.py:34
+#: settingsPanel.py:25
+msgid "Fix slow file open"
+msgstr "ファイルを開くのが遅いのを修正"
+
+#: settingsPanel.py:146
+msgid "Jump by sentence when Ctrl+Left/Right is pressed twice"
+msgstr "Ctrl+Left/Right の2回押しで文単位で移動"
+
+#: menuDialog.py:32
+#: settingsPanel.py:110
+msgid "Keep newest tab only"
+msgstr "最新のタブのみ残す"
+
+#: settingsPanel.py:155
+msgid "Languages with spaces, such as English"
+msgstr "英語などのスペースを使用する言語"
+
+#: settingsPanel.py:59
+msgid "Last position"
+msgstr "最後の位置"
+
+#: settingsPanel.py:70
+msgid "Line number"
+msgstr "行番号"
+
+#: settingsPanel.py:50
+msgid "Line text"
+msgstr "行テキスト"
+
+#: settingsPanel.py:97
+msgid "Minutes:"
+msgstr "分:"
+
+#: menuDialog.py:26
+#: settingsPanel.py:129
+msgid "Mouse tracking"
+msgstr "マウス追跡"
+
+#: menuDialog.py:28
+msgid "Move by word in Thai and CJK"
+msgstr "タイ語およびCJKでの単語単位の移動"
+
+#: settingsPanel.py:33
+msgid "Move by word in Thai and CJK (Ctrl+Left/Right)"
+msgstr "タイ語およびCJKでの単語単位の移動 (Ctrl+左右矢印)"
+
+#: addonCore.py:104
+msgid "No other Notepad++ window"
+msgstr "他のNotepad++ウィンドウはありません"
+
+#: settingsPanel.py:70
+msgid "Nothing"
+msgstr "なし"
+
+#: settingsPanel.py:48
+msgid "On jump, say:"
+msgstr "ジャンプ時の読み上げ:"
+
+#: settingsPanel.py:68
+msgid "On open, say:"
+msgstr "開く時の読み上げ:"
+
+#: addonCore.py:63
+msgid "Opens the menu; pressed twice, switches the add-on on or off; pressed three times, opens the settings"
+msgstr "メニューを開きます。2回押すとアドオンの有効/無効を切り替え、3回押すと設定を開きます"
+
+#: menuDialog.py:30
+#: settingsPanel.py:64
+msgid "Remember last position"
+msgstr "最後の位置を記憶"
+
+#: settingsPanel.py:152
+msgid "Rules for:"
+msgstr "次のルール:"
+
+#: settingsPanel.py:93
+msgid "Save every few minutes"
+msgstr "数分ごとに保存"
+
+#: menuDialog.py:31
+#: settingsPanel.py:89
+msgid "Save when closing"
+msgstr "閉じる時に保存"
+
+#: settingsPanel.py:84
+msgid "Saving"
+msgstr "保存中"
+
+#: menuDialog.py:23
+#: settingsPanel.py:44
+msgid "Say bookmarks"
+msgstr "ブックマークを読み上げる"
+
+#: menuDialog.py:22
+#: settingsPanel.py:128
+msgid "Say column"
+msgstr "列を読み上げる"
+
+#: settingsPanel.py:76
+msgid "Say first line on open"
+msgstr "開いた時に最初の行を読み上げる"
+
+#: menuDialog.py:21
+#: settingsPanel.py:127
+msgid "Say indent level"
+msgstr "インデントレベルを読み上げる"
+
+#: menuDialog.py:24
+#: settingsPanel.py:56
+msgid "Say line commands"
+msgstr "行読み上げコマンド"
+
+#: menuDialog.py:20
+#: settingsPanel.py:126
+msgid "Say line number"
+msgstr "行番号を読み上げる"
+
+#: menuDialog.py:27
+#: settingsPanel.py:124
+msgid "Say new tab when closing a tab"
+msgstr "タブを閉じる時に新しいタブを読み上げる"
+
+#: menuDialog.py:25
+#: settingsPanel.py:125
+msgid "Say tab number on switch"
+msgstr "タブ切り替え時にタブ番号を読み上げる"
+
+#: addonCore.py:122
+msgid "Says line number, indent level and column"
+msgstr "行番号、インデントレベル、列番号を読み上げる"
+
+#: addonCore.py:118
+msgid "Says the column"
+msgstr "列番号を読み上げる"
+
+#: addonCore.py:114
+msgid "Says the indent level"
+msgstr "インデントレベルを読み上げる"
+
+#: addonCore.py:110
+msgid "Says the line number"
+msgstr "行番号を読み上げる"
+
+#: settingsPanel.py:164
+msgid "Sentence end marks:"
+msgstr "文末記号:"
+
+#: settingsPanel.py:141
+msgid "Sentence jump"
+msgstr "文単位の移動"
+
+#: menuDialog.py:61
+msgid "Settings"
+msgstr "設定"
+
+#: settingsPanel.py:174
+msgid "Shortest sentence in characters (1 turns merging off):"
+msgstr "結合する文の最小文字数（1で結合無効）:"
+
+#: settingsPanel.py:173
+msgid "Shortest sentence in words (1 turns merging off):"
+msgstr "結合する文の最小単語数（1で結合無効）:"
+
+#: settingsPanel.py:80
+msgid "Skip if Notepad++ keeps its session"
+msgstr "Notepad++がセッションを保持する場合はスキップする"
+
+#: addonCore.py:93
+msgid "Switches to the next Notepad++ window"
+msgstr "次のNotepad++ウィンドウに切り替える"
+
+#: addonCore.py:97
+msgid "Switches to the previous Notepad++ window"
+msgstr "前のNotepad++ウィンドウに切り替える"
+
+#: settingsPanel.py:105
+msgid "Tabs"
+msgstr "タブ"
+
+#: settingsPanel.py:156
+msgid "Thai"
+msgstr "タイ語"
+
+#: settingsPanel.py:167
+msgid "Words or segments that join the next sentence, separated by spaces:"
+msgstr "次の文に結合する単語やセグメント（スペース区切り）:"
+
+#: settingsPanel.py:168
+msgid "Words or segments that join the previous sentence, separated by spaces:"
+msgstr "前の文に結合する単語やセグメント（スペース区切り）:"
+
+#: menuDialog.py:39
+msgid "off"
+msgstr "オフ"
+
+#: menuDialog.py:39
+msgid "on"
+msgstr "オン"

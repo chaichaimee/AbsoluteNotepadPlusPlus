@@ -9,6 +9,8 @@ from collections import OrderedDict
 from ctypes import wintypes
 from xml.etree import ElementTree
 
+from comtypes import COMError
+
 import addonHandler
 import api
 import controlTypes
@@ -23,7 +25,7 @@ from logHandler import log
 from scriptHandler import script
 from nvdaBuiltin.appModules.notepadPlusPlus import AppModule as BuiltinAppModule, NppEdit
 
-from globalPlugins.AbsoluteNotepadPlusPlus import nppTools, settingsStore, wordSplit
+from globalPlugins.AbsoluteNotepadPlusPlus import nppTools, sentenceRules, settingsStore, wordSplit
 
 addonHandler.initTranslation()
 
@@ -291,10 +293,24 @@ class AppModule(BuiltinAppModule):
 		changed = result is not None
 		settingsStore.update({"ownWindowApplied": bool(wanted) and (changed or settingsStore.get("ownWindowApplied"))})
 
+	def getScript(self, gesture):
+		if not settingsStore.get("addonEnabled"):
+			return None
+		return super().getScript(gesture)
+
+	def onEnabledChanged(self, isEnabled):
+		if isEnabled:
+			return
+		self._cancelPendingWord()
+		self._cancelPending()
+		if self._infoTimer is not None:
+			self._infoTimer.Stop()
+			self._infoTimer = None
+
 	def isBadUIAWindow(self, hwnd):
 		# Notepad++ exposes no useful UIA. Answering here keeps NVDA from sending the
 		# blocking UiaHasServerSideProvider query to a window that may be busy loading.
-		if not settingsStore.get("fixSlowOpen"):
+		if not settingsStore.get("addonEnabled") or not settingsStore.get("fixSlowOpen"):
 			return super().isBadUIAWindow(hwnd)
 		return True
 
@@ -332,11 +348,17 @@ class AppModule(BuiltinAppModule):
 		return match.group("name").lower()
 
 	def event_foreground(self, obj, nextHandler):
+		if not settingsStore.get("addonEnabled"):
+			nextHandler()
+			return
 		if self._autoAnswerSavePrompt(obj, nextHandler):
 			return
 		nextHandler()
 
 	def event_gainFocus(self, obj, nextHandler):
+		if not settingsStore.get("addonEnabled"):
+			nextHandler()
+			return
 		if self._autoAnswerSavePrompt(obj, nextHandler):
 			return
 		if not isinstance(obj, NppEdit):
@@ -353,17 +375,19 @@ class AppModule(BuiltinAppModule):
 
 	def event_nameChange(self, obj, nextHandler):
 		nextHandler()
+		if not settingsStore.get("addonEnabled"):
+			return
 		if getattr(obj, "windowClassName", "") == MAIN_WINDOW_CLASS:
 			self._scheduleSync()
 
 	def event_mouseMove(self, obj, nextHandler, x, y):
 		# Skipping mouse speech lowers the chance of querying Scintilla while it misbehaves.
-		if settingsStore.get("mouseTracking"):
+		if settingsStore.get("mouseTracking") or not settingsStore.get("addonEnabled"):
 			nextHandler()
 
 	def event_caret(self, obj, nextHandler):
 		nextHandler()
-		if not isinstance(obj, NppEdit):
+		if not isinstance(obj, NppEdit) or not settingsStore.get("addonEnabled"):
 			return
 		self._scheduleLineInfo(obj)
 		if not self._rememberingEnabled():
@@ -525,7 +549,7 @@ class AppModule(BuiltinAppModule):
 			return
 		self._tickTimer = core.callLater(TICK_MS, self._autoSaveTick)
 		now = time.monotonic()
-		if not settingsStore.get("autoSaveTimed"):
+		if not settingsStore.get("addonEnabled") or not settingsStore.get("autoSaveTimed"):
 			self._lastAutoSave = now
 			return
 		if now - self._lastAutoSave < settingsStore.get("autoSaveMinutes") * 60:
@@ -663,6 +687,47 @@ class AppModule(BuiltinAppModule):
 			return
 		ui.message(_("Bookmark {number} removed").format(number=numberBefore))
 
+	def _lineCommand(self, gesture, message, directionStep=0):
+		if not settingsStore.get("sayLineCommands"):
+			gesture.send()
+			return
+		editHandle = self._focusedEditHandle()
+		before = _readLineMarkers(editHandle) if directionStep and editHandle else None
+		gesture.send()
+		self._announceLater(self._announceLineCommand, editHandle, message, directionStep, before)
+
+	def _announceLineCommand(self, editHandle, message, directionStep, before):
+		if directionStep and before is not None:
+			after = _readLineMarkers(editHandle) if editHandle else None
+			if after is not None and after[0] == before[0]:
+				ui.message(_("Cannot move"))
+				return
+		ui.message(message)
+
+	@script(description=_("Duplicates the line or selection and announces it"), gesture="kb:control+d")
+	def script_duplicateLine(self, gesture):
+		self._lineCommand(gesture, _("Duplicated"))
+
+	@script(description=_("Cuts the current line to the clipboard and announces it"), gesture="kb:control+l")
+	def script_cutLine(self, gesture):
+		self._lineCommand(gesture, _("Line cut"))
+
+	@script(description=_("Deletes the current line without copying it and announces it"), gesture="kb:control+shift+l")
+	def script_deleteLine(self, gesture):
+		self._lineCommand(gesture, _("Line deleted"))
+
+	@script(description=_("Swaps the current line with the previous line and announces it"), gesture="kb:control+t")
+	def script_swapLine(self, gesture):
+		self._lineCommand(gesture, _("Line swapped with previous"))
+
+	@script(description=_("Moves the line up and announces it"), gesture="kb:control+shift+upArrow")
+	def script_moveLineUp(self, gesture):
+		self._lineCommand(gesture, _("Line moved up"), directionStep=-1)
+
+	@script(description=_("Moves the line down and announces it"), gesture="kb:control+shift+downArrow")
+	def script_moveLineDown(self, gesture):
+		self._lineCommand(gesture, _("Line moved down"), directionStep=1)
+
 	@script(
 		description=_("Moves to the next bookmark and announces its number"),
 		gesture="kb:f2",
@@ -772,46 +837,168 @@ class AppModule(BuiltinAppModule):
 
 	def _moveByWord(self, gesture, direction):
 		focus = api.getFocusObject()
-		if isinstance(focus, NppEdit) and settingsStore.get("moveByWordCjk") and self._stepWord(focus, direction):
-			return
+		if isinstance(focus, NppEdit) and settingsStore.get("moveByWordCjk"):
+			now = time.monotonic()
+			isQuickRepeat = direction == self._lastWordDirection and now - self._lastWordTime < self.PHRASE_JUMP_WINDOW
+			self._lastWordDirection = direction
+			self._lastWordTime = now
+			if isQuickRepeat and self._jumpToPhrase(focus, direction):
+				return
+			if self._stepWord(focus, direction):
+				return
 		defaultMove = getattr(focus, "script_caret_moveByWord", None)
 		if defaultMove is None:
 			gesture.send()
 			return
 		defaultMove(gesture)
 
-	def _stepWord(self, editObject, direction):
-		"""Moves by one Thai/CJK word; False hands the key back to the normal word move."""
-		caret = editObject.makeTextInfo(textInfos.POSITION_CARET)
-		lineInfo = caret.copy()
+	PHRASE_JUMP_WINDOW = 0.5
+	WORD_SPEECH_DELAY_MS = 200
+	_lastWordTime = 0.0
+	_lastWordDirection = 0
+	_pendingWordSpeech = None
+
+	def _jumpToPhrase(self, editObject, direction):
+		"""Moves the caret to the start of the next or previous sentence, as defined by the sentence rules, and speaks it."""
+		position = self._currentPosition(editObject)
+		if position is None:
+			return False
+		lineInfo, lineText, spans, column, selectedIndex = position
+		if not settingsStore.get("sentenceJump"):
+			return False
+		profile = sentenceRules.detectProfile(lineText)
+		charSpans = sentenceRules.sentenceSpans(lineText, profile, settingsStore.get("sentenceRules"), self._thaiWordCount)
+		phrases = [
+			(wordSplit.utf16Length(lineText[:start]), wordSplit.utf16Length(lineText[:end]))
+			for start, end in charSpans
+		]
+		if direction > 0:
+			target = next((phrase for phrase in phrases if phrase[0] > column), None)
+		else:
+			target = next((phrase for phrase in reversed(phrases) if phrase[0] < column), None)
+		if target is None:
+			return self._stepIntoNeighbourLine(lineInfo, direction)
+		caretInfo = lineInfo.copy()
+		caretInfo.collapse()
+		offsetChars = len(wordSplit.sliceByUnits(lineText, 0, target[0]))
+		if offsetChars and caretInfo.move(textInfos.UNIT_CHARACTER, offsetChars) == 0:
+			return False
+		self._cancelPendingWord()
+		self._updateCaretQuietly(caretInfo)
+		log.debug(f"AbsoluteNotepadPlusPlus: sentence jump {direction} profile {profile} from {column} to {target[0]}")
+		self._speakWord(wordSplit.sliceByUnits(lineText, *target))
+		return True
+
+	@staticmethod
+	def _thaiWordCount(segmentText):
+		spans = wordSplit.wordSpans(segmentText)
+		return None if spans is None else len(spans)
+
+	def _currentPosition(self, editObject):
+		"""Returns (lineInfo, lineText, spans, column, selectedIndex); selectedIndex is set when exactly one word is selected."""
+		selection = editObject.makeTextInfo(textInfos.POSITION_SELECTION)
+		anchor = selection.copy()
+		if selection.isCollapsed:
+			anchor = editObject.makeTextInfo(textInfos.POSITION_CARET)
+		anchor.collapse()
+		lineInfo = anchor.copy()
 		lineInfo.expand(textInfos.UNIT_LINE)
 		lineText = lineInfo.text.rstrip("\r\n")
 		spans = wordSplit.wordSpans(lineText)
 		if spans is None:
-			return False
+			return None
 		before = lineInfo.copy()
-		before.setEndPoint(caret, "endToStart")
+		before.setEndPoint(anchor, "endToStart")
 		column = wordSplit.utf16Length(before.text)
-		lineEnd = wordSplit.utf16Length(lineText)
-		if direction > 0:
-			later = [span for span in spans if span[0] > column]
-			target = later[0] if later else ((lineEnd, lineEnd) if column < lineEnd else None)
-		else:
-			earlier = [span for span in spans if span[0] < column]
-			target = earlier[-1] if earlier else None
-		if target is None:
-			return self._stepIntoNeighbourLine(lineInfo, direction)
-		step = wordSplit.sliceByUnits(lineText, *sorted((column, target[0])))
-		moveBy = len(step) if direction > 0 else -len(step)
-		if caret.move(textInfos.UNIT_CHARACTER, moveBy) == 0 and moveBy:
+		selectedIndex = None
+		if not selection.isCollapsed:
+			selectedEnd = column + wordSplit.utf16Length(selection.text)
+			selectedIndex = next((i for i, span in enumerate(spans) if span == (column, selectedEnd)), None)
+		return lineInfo, lineText, spans, column, selectedIndex
+
+	def _selectSpan(self, lineInfo, lineText, span):
+		startInfo = lineInfo.copy()
+		startInfo.collapse()
+		offsetChars = len(wordSplit.sliceByUnits(lineText, 0, span[0]))
+		if offsetChars and startInfo.move(textInfos.UNIT_CHARACTER, offsetChars) == 0:
 			return False
-		caret.updateCaret()
-		log.debug(f"AbsoluteNotepadPlusPlus: word move {direction} from {column} to {target[0]}")
-		self._speakWord(wordSplit.sliceByUnits(lineText, target[0], target[1]), _("End of line"))
+		endInfo = startInfo.copy()
+		lengthChars = len(wordSplit.sliceByUnits(lineText, *span))
+		if endInfo.move(textInfos.UNIT_CHARACTER, lengthChars) == 0:
+			return False
+		selection = startInfo.copy()
+		selection.setEndPoint(endInfo, "endToEnd")
+		self._updateSelectionQuietly(selection)
+		return True
+
+	def _updateCaretQuietly(self, caretInfo):
+		editObject = caretInfo.obj
+		wasEnabled = getattr(editObject, "_autoSelectDetectionEnabled", False)
+		editObject._autoSelectDetectionEnabled = False
+		try:
+			caretInfo.updateCaret()
+		finally:
+			editObject._autoSelectDetectionEnabled = wasEnabled
+		self._syncSelectionState(editObject)
+
+	def _updateSelectionQuietly(self, selection):
+		editObject = selection.obj
+		wasEnabled = getattr(editObject, "_autoSelectDetectionEnabled", False)
+		editObject._autoSelectDetectionEnabled = False
+		try:
+			selection.updateSelection()
+		finally:
+			editObject._autoSelectDetectionEnabled = wasEnabled
+		self._syncSelectionState(editObject)
+
+	def _cancelPendingWord(self):
+		if self._pendingWordSpeech is None:
+			return
+		self._pendingWordSpeech.Stop()
+		self._pendingWordSpeech = None
+
+	def _speakWordDeferred(self, word):
+		self._cancelPendingWord()
+		self._pendingWordSpeech = core.callLater(self.WORD_SPEECH_DELAY_MS, self._speakPendingWord, word)
+
+	def _speakPendingWord(self, word):
+		self._pendingWordSpeech = None
+		self._speakWord(word)
+
+	def _syncSelectionState(self, editObject):
+		"""Records the selection as already reported so NVDA does not announce selected and unselected for it."""
+		if not hasattr(editObject, "_lastSelectionPos"):
+			return
+		try:
+			editObject._lastSelectionPos = editObject.makeTextInfo(textInfos.POSITION_SELECTION)
+		except (COMError, RuntimeError, NotImplementedError):
+			return
+		editObject.hasContentChangedSinceLastSelection = False
+
+	def _stepWord(self, editObject, direction):
+		"""Selects and speaks one Thai/CJK word; False hands the key back to the normal word move."""
+		position = self._currentPosition(editObject)
+		if position is None:
+			return False
+		lineInfo, lineText, spans, column, selectedIndex = position
+		if selectedIndex is not None:
+			targetIndex = selectedIndex + direction
+		elif direction > 0:
+			targetIndex = next((i for i, span in enumerate(spans) if span[0] > column or (span[0] == column == 0)), len(spans))
+		else:
+			targetIndex = next((i for i in range(len(spans) - 1, -1, -1) if spans[i][0] < column), -1)
+		if targetIndex < 0 or targetIndex >= len(spans):
+			return self._stepIntoNeighbourLine(lineInfo, direction)
+		target = spans[targetIndex]
+		if not self._selectSpan(lineInfo, lineText, target):
+			return False
+		log.debug(f"AbsoluteNotepadPlusPlus: word select {direction} index {targetIndex} span {target}")
+		word = wordSplit.sliceByUnits(lineText, *target)
+		self._speakWordDeferred(word)
 		return True
 
 	def _stepIntoNeighbourLine(self, lineInfo, direction):
-		"""At a line edge: land on the first word of the next line, or the last word of the previous one."""
+		"""At a line edge: select the first word of the next line, or the last word of the previous one."""
 		neighbour = lineInfo.copy()
 		neighbour.collapse()
 		if neighbour.move(textInfos.UNIT_LINE, 1 if direction > 0 else -1) == 0:
@@ -819,19 +1006,21 @@ class AppModule(BuiltinAppModule):
 		neighbour.expand(textInfos.UNIT_LINE)
 		neighbourText = neighbour.text.rstrip("\r\n")
 		spans = wordSplit.wordSpans(neighbourText) or []
-		span = (spans[0] if direction > 0 else spans[-1]) if spans else None
-		landing = neighbour.copy()
-		landing.collapse()
-		if span:
-			offsetChars = len(wordSplit.sliceByUnits(neighbourText, 0, span[0]))
-			if offsetChars and landing.move(textInfos.UNIT_CHARACTER, offsetChars) == 0:
-				return False
-		landing.updateCaret()
-		log.debug(f"AbsoluteNotepadPlusPlus: word move {direction} into the neighbour line")
-		self._speakWord(wordSplit.sliceByUnits(neighbourText, *span) if span else "")
+		if not spans:
+			landing = neighbour.copy()
+			landing.collapse()
+			self._updateCaretQuietly(landing)
+			self._speakWord("")
+			return True
+		span = spans[0] if direction > 0 else spans[-1]
+		if not self._selectSpan(neighbour, neighbourText, span):
+			return False
+		log.debug(f"AbsoluteNotepadPlusPlus: word select {direction} into the neighbour line")
+		self._speakWord(wordSplit.sliceByUnits(neighbourText, *span))
 		return True
 
 	def _speakWord(self, word, emptyText=None):
+		self._cancelPendingWord()
 		if word:
 			speech.speakText(word)
 		else:

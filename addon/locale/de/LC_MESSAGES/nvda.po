@@ -1,0 +1,269 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: AbsoluteNotepadPlusPlus 2027.1.0\n"
+"Report-Msgid-Bugs-To: chaicm75@gmail.com\n"
+"POT-Creation-Date: 2026-12-17 11:53+0700\n"
+"PO-Revision-Date: \n"
+"Last-Translator: chaiBot and Malee Yamazaki\n"
+"Language-Team: German\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: ChaiBot Addon\n"
+
+#: settingsPanel.py:166
+msgid "Abbreviations that do not end a sentence, separated by spaces:"
+msgstr "Abkürzungen, die keinen Satz beenden, getrennt durch Leerzeichen:"
+
+#: addonCore.py:33
+#: menuDialog.py:19
+#: settingsPanel.py:16
+# keep-identical
+msgid "Absolute Notepad++"
+msgstr "Absolute Notepad++"
+
+#: addonCore.py:87
+msgid "Absolute Notepad++ off"
+msgstr "Absolute Notepad++ aus"
+
+#: addonCore.py:87
+msgid "Absolute Notepad++ on"
+msgstr "Absolute Notepad++ ein"
+
+#: settingsPanel.py:118
+msgid "Announcements"
+msgstr "Ansagen"
+
+#: settingsPanel.py:50
+msgid "Bookmark number"
+msgstr "Lesezeichennummer"
+
+#: settingsPanel.py:39
+msgid "Bookmarks"
+msgstr "Lesezeichen"
+
+#: settingsPanel.py:157
+msgid "Chinese, Japanese and Korean"
+msgstr "Chinesisch, Japanisch und Koreanisch"
+
+#: settingsPanel.py:165
+msgid "Closing marks allowed after an end mark:"
+msgstr "Schließende Satzzeichen nach einem Endzeichen erlaubt:"
+
+#: menuDialog.py:33
+#: settingsPanel.py:114
+msgid "Each file in its own window"
+msgstr "Jede Datei in einem eigenen Fenster"
+
+#: settingsPanel.py:21
+msgid "Enable Absolute Notepad++"
+msgstr "Absolute Notepad++ aktivieren"
+
+#: menuDialog.py:29
+msgid "Fix last blank line"
+msgstr "Letzte Leerzeile korrigieren"
+
+#: settingsPanel.py:29
+msgid "Fix last blank line (numpad 9)"
+msgstr "Letzte Leerzeile korrigieren (Zehnertastatur 9)"
+
+#: menuDialog.py:34
+#: settingsPanel.py:25
+msgid "Fix slow file open"
+msgstr "Langsames Öffnen von Dateien beheben"
+
+#: settingsPanel.py:146
+msgid "Jump by sentence when Ctrl+Left/Right is pressed twice"
+msgstr "Bei zweimaligem Drücken von Strg+Links/Rechts Satz für Satz springen"
+
+#: menuDialog.py:32
+#: settingsPanel.py:110
+msgid "Keep newest tab only"
+msgstr "Nur den neuesten Reiter behalten"
+
+#: settingsPanel.py:155
+msgid "Languages with spaces, such as English"
+msgstr "Sprachen mit Leerzeichen, wie z. B. Englisch"
+
+#: settingsPanel.py:59
+msgid "Last position"
+msgstr "Letzte Position"
+
+#: settingsPanel.py:70
+msgid "Line number"
+msgstr "Zeilennummer"
+
+#: settingsPanel.py:50
+msgid "Line text"
+msgstr "Zeilentext"
+
+#: settingsPanel.py:97
+msgid "Minutes:"
+msgstr "Minuten:"
+
+#: menuDialog.py:26
+#: settingsPanel.py:129
+msgid "Mouse tracking"
+msgstr "Maustragung"
+
+#: menuDialog.py:28
+msgid "Move by word in Thai and CJK"
+msgstr "Wortweises Bewegen in Thai und CJK"
+
+#: settingsPanel.py:33
+msgid "Move by word in Thai and CJK (Ctrl+Left/Right)"
+msgstr "Wortweises Bewegen in Thai und CJK (Strg+Links/Rechts)"
+
+#: addonCore.py:104
+msgid "No other Notepad++ window"
+msgstr "Kein anderes Notepad++-Fenster"
+
+#: settingsPanel.py:70
+msgid "Nothing"
+msgstr "Nichts"
+
+#: settingsPanel.py:48
+msgid "On jump, say:"
+msgstr "Beim Springen ansagen:"
+
+#: settingsPanel.py:68
+msgid "On open, say:"
+msgstr "Beim Öffnen ansagen:"
+
+#: addonCore.py:63
+msgid "Opens the menu; pressed twice, switches the add-on on or off; pressed three times, opens the settings"
+msgstr "Öffnet das Menü; zweimaliges Drücken schaltet das Add-On ein oder aus; dreimaliges Drücken öffnet die Einstellungen"
+
+#: menuDialog.py:30
+#: settingsPanel.py:64
+msgid "Remember last position"
+msgstr "Letzte Position merken"
+
+#: settingsPanel.py:152
+msgid "Rules for:"
+msgstr "Regeln für:"
+
+#: settingsPanel.py:93
+msgid "Save every few minutes"
+msgstr "Alle wenigen Minuten speichern"
+
+#: menuDialog.py:31
+#: settingsPanel.py:89
+msgid "Save when closing"
+msgstr "Beim Schließen speichern"
+
+#: settingsPanel.py:84
+msgid "Saving"
+msgstr "Speichern"
+
+#: menuDialog.py:23
+#: settingsPanel.py:44
+msgid "Say bookmarks"
+msgstr "Lesezeichen ansagen"
+
+#: menuDialog.py:22
+#: settingsPanel.py:128
+msgid "Say column"
+msgstr "Spalte ansagen"
+
+#: settingsPanel.py:76
+msgid "Say first line on open"
+msgstr "Erste Zeile beim Öffnen ansagen"
+
+#: menuDialog.py:21
+#: settingsPanel.py:127
+msgid "Say indent level"
+msgstr "Einzugsebene ansagen"
+
+#: menuDialog.py:24
+#: settingsPanel.py:56
+msgid "Say line commands"
+msgstr "Zeilenbefehle ansagen"
+
+#: menuDialog.py:20
+#: settingsPanel.py:126
+msgid "Say line number"
+msgstr "Zeilennummer ansagen"
+
+#: menuDialog.py:27
+#: settingsPanel.py:124
+msgid "Say new tab when closing a tab"
+msgstr "Neuer Tab beim Schließen eines Tabs ansagen"
+
+#: menuDialog.py:25
+#: settingsPanel.py:125
+msgid "Say tab number on switch"
+msgstr "Tab-Nummer beim Wechseln ansagen"
+
+#: addonCore.py:122
+msgid "Says line number, indent level and column"
+msgstr "Ansage von Zeilennummer, Einzugsebene und Spalte"
+
+#: addonCore.py:118
+msgid "Says the column"
+msgstr "Spalte ansagen"
+
+#: addonCore.py:114
+msgid "Says the indent level"
+msgstr "Einzugsebene ansagen"
+
+#: addonCore.py:110
+msgid "Says the line number"
+msgstr "Zeilennummer ansagen"
+
+#: settingsPanel.py:164
+msgid "Sentence end marks:"
+msgstr "Satzendepunkte:"
+
+#: settingsPanel.py:141
+msgid "Sentence jump"
+msgstr "Satzsprung"
+
+#: menuDialog.py:61
+msgid "Settings"
+msgstr "Einstellungen"
+
+#: settingsPanel.py:174
+msgid "Shortest sentence in characters (1 turns merging off):"
+msgstr "Kürzester Satz in Zeichen (1 schaltet Zusammenführung aus):"
+
+#: settingsPanel.py:173
+msgid "Shortest sentence in words (1 turns merging off):"
+msgstr "Kürzester Satz in Wörtern (1 schaltet Zusammenführung aus):"
+
+#: settingsPanel.py:80
+msgid "Skip if Notepad++ keeps its session"
+msgstr "Überspringen, wenn Notepad++ seine Sitzung beibehält"
+
+#: addonCore.py:93
+msgid "Switches to the next Notepad++ window"
+msgstr "Zum nächsten Notepad++-Fenster wechseln"
+
+#: addonCore.py:97
+msgid "Switches to the previous Notepad++ window"
+msgstr "Zum vorherigen Notepad++-Fenster wechseln"
+
+#: settingsPanel.py:105
+msgid "Tabs"
+msgstr "Registerkarten"
+
+#: settingsPanel.py:156
+msgid "Thai"
+msgstr "Thailändisch"
+
+#: settingsPanel.py:167
+msgid "Words or segments that join the next sentence, separated by spaces:"
+msgstr "Wörter oder Segmente, die sich dem nächsten Satz anschließen, durch Leerzeichen getrennt:"
+
+#: settingsPanel.py:168
+msgid "Words or segments that join the previous sentence, separated by spaces:"
+msgstr "Wörter oder Segmente, die sich dem vorherigen Satz anschließen, durch Leerzeichen getrennt:"
+
+#: menuDialog.py:39
+msgid "off"
+msgstr "aus"
+
+#: menuDialog.py:39
+msgid "on"
+msgstr "an"

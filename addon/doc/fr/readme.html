@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Extension NVDA AbsoluteNotepadPlusPlus</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    padding: 20px;
+    background-color: #f4f4f4;
+}
+.container {
+    max-width: 800px;
+    margin: auto;
+    background: #fff;
+    padding: 20px 40px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+h1, h2, h3 {
+    text-align: center;
+}
+b {
+    font-weight: bold;
+}
+.section {
+    margin-bottom: 30px;
+}
+.nvda-logo {
+    display: block;
+    margin: 0 auto 20px;
+    width: 120px;
+    height: auto;
+}
+.hotkey {
+    background: #f8f9fa;
+    border-left: 4px solid #3498db;
+    padding: 15px;
+    margin: 15px 0;
+    border-radius: 0 4px 4px 0;
+}
+.tap-explanation {
+    background: #e8f4fc;
+    padding: 15px;
+    border-radius: 5px;
+    margin: 10px 0;
+}
+.feature-item {
+    margin: 15px 0;
+    padding-left: 10px;
+}
+.note {
+    background: #fff3cd;
+    border-left: 4px solid #ffc107;
+    padding: 12px;
+    margin: 15px 0;
+    border-radius: 0 4px 4px 0;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<div class="section">
+    <img src="https://www.nvaccess.org/files/nvda/documentation/userGuide/images/nvda.ico" alt="Logo NVDA" class="nvda-logo">
+    <h1>AbsoluteNotepadPlusPlus</h1>
+    <br>
+    <p style="text-align: center;">Notepad++ rapide, vocalisé et sans effort : signets numérotés, positions mémorisées, enregistrement automatique et déplacement par mot en thaï.</p>
+</div>
+<br>
+<div class="section">
+    <p style="text-align: center;"><b>Auteur :</b> chai chaimee</p>
+    <p style="text-align: center;"><b>URL :</b> https://github.com/chaichaimee/AbsoluteNotepadPlusPlus</p>
+</div>
+<br>
+
+<div class="section">
+<h2>Introduction</h2>
+<br>
+<p>Absolute Notepad++ rend Notepad++ plus rapide et plus agréable à utiliser avec NVDA. Il évite que NVDA ne se fige lors de l'ouverture d'un fichier, annonce le numéro de chaque signet, confirme les commandes de ligne comme dupliquer, couper et déplacer, mémorise l'endroit où vous vous êtes arrêté de lire dans chaque fichier, enregistre votre travail automatiquement et garde vos onglets bien rangés.</p>
+<br>
+<p>Il permet également de se déplacer mot par mot dans du texte en thaï, chinois, japonais et coréen, et de passer d'une phrase à l'autre. Tout peut être activé ou désactivé depuis un menu rapide ou depuis une page de paramètres, afin que l'extension fonctionne comme vous le souhaitez.</p>
+<br>
+<p>L'extension ne fonctionne que lorsque Notepad++ a le focus. Dans tout autre programme, ses touches n'ont aucun effet.</p>
+</div>
+<br>
+
+<div class="section">
+<h2>Raccourcis clavier</h2>
+<br>
+
+<div class="hotkey">
+<b>Alt+Windows+P</b><br>
+Une pression : Ouvre le menu d'Absolute Notepad++<br>
+Deux pressions : Active ou désactive l'extension<br>
+Trois pressions : Ouvre les paramètres de l'extension
+</div>
+
+<div class="hotkey">
+<b>Alt+`</b><br>
+Passe à la fenêtre Notepad++ suivante
+</div>
+
+<div class="hotkey">
+<b>Alt+Maj+`</b><br>
+Passe à la fenêtre Notepad++ précédente
+</div>
+
+<div class="hotkey">
+<b>Ctrl+F2</b><br>
+Ajoute ou supprime un signet sur la ligne courante et annonce son numéro
+</div>
+
+<div class="hotkey">
+<b>F2</b><br>
+Va au signet suivant et annonce son numéro ou sa ligne
+</div>
+
+<div class="hotkey">
+<b>Maj+F2</b><br>
+Va au signet précédent et annonce son numéro ou sa ligne
+</div>
+
+<div class="hotkey">
+<b>Ctrl+Flèche droite</b><br>
+Passe au mot suivant, en découpant le texte thaï et CJK (lorsque activé)<br>
+Appuyé deux fois de suite : Saute à la phrase suivante
+</div>
+
+<div class="hotkey">
+<b>Ctrl+Flèche gauche</b><br>
+Passe au mot précédent, en découpant le texte thaï et CJK (lorsque activé)<br>
+Appuyé deux fois de suite : Saute à la phrase précédente
+</div>
+
+<div class="hotkey">
+<b>9 du pavé numérique (disposition bureau) ou NVDA+Flèche bas (disposition portable)</b><br>
+Déplace le curseur de revue vers la ligne suivante, y compris une dernière ligne vide
+</div>
+
+<div class="hotkey">
+<b>Ctrl+D</b><br>
+Duplique la ligne ou la sélection et annonce « Duplicated » (Dupliqué)
+</div>
+
+<div class="hotkey">
+<b>Ctrl+L</b><br>
+Coupe la ligne courante et annonce « Line cut » (Ligne coupée)
+</div>
+
+<div class="hotkey">
+<b>Ctrl+Maj+L</b><br>
+Supprime la ligne courante et annonce « Line deleted » (Ligne supprimée)
+</div>
+
+<div class="hotkey">
+<b>Ctrl+T</b><br>
+Échange la ligne courante avec la ligne précédente et annonce « Line swapped with previous » (Ligne échangée avec la précédente)
+</div>
+
+<div class="hotkey">
+<b>Ctrl+Maj+Flèche haut</b><br>
+Déplace la ligne vers le haut et annonce « Line moved up » (Ligne déplacée vers le haut)
+</div>
+
+<div class="hotkey">
+<b>Ctrl+Maj+Flèche bas</b><br>
+Déplace la ligne vers le bas et annonce « Line moved down » (Ligne déplacée vers le bas)
+</div>
+
+<div class="hotkey">
+<b>Alt+F4, Ctrl+F4, Ctrl+W, Ctrl+Maj+W</b><br>
+Enregistre le fichier courant, puis le ferme
+</div>
+
+<div class="hotkey">
+<b>Commandes sans touche assignée</b><br>
+Annoncer le numéro de ligne<br>
+Annoncer le niveau d'indentation<br>
+Annoncer la colonne<br>
+Annoncer le numéro de ligne, le niveau d'indentation et la colonne<br>
+<br>
+Assignez une touche à chacune de ces commandes dans la boîte de dialogue « Gestes de commandes » de NVDA, sous la catégorie Absolute Notepad++.
+</div>
+</div>
+<br>
+
+<div class="section">
+<h2>Fonctionnalités</h2>
+<br>
+
+<div class="feature-item">
+<h3>Menu rapide</h3>
+<br>
+<p>Appuyez une fois sur Alt+Windows+P pour ouvrir une petite liste d'interrupteurs. Chaque élément est vocalisé avec son état actuel, par exemple « Say bookmarks on » (Annoncer les signets activé).</p>
+<br>
+<p>La liste contient, dans cet ordre : Absolute Notepad++, Say line number (Annoncer le numéro de ligne), Say indent level (Annoncer le niveau d'indentation), Say column (Annoncer la colonne), Say bookmarks (Annoncer les signets), Say line commands (Annoncer les commandes de ligne), Say tab number on switch (Annoncer le numéro d'onglet au changement), Mouse tracking (Suivi de la souris), Say new tab when closing a tab (Annoncer le nouvel onglet à la fermeture d'un onglet), Move by word in Thai and CJK (Déplacement par mot en thaï et CJK), Fix last blank line (Corriger la dernière ligne vide), Remember last position (Mémoriser la dernière position), Save when closing (Enregistrer à la fermeture), Keep newest tab only (Ne garder que l'onglet le plus récent), Each file in its own window (Chaque fichier dans sa propre fenêtre), Fix slow file open (Corriger l'ouverture lente des fichiers) et Settings (Paramètres).</p>
+<br>
+<p><b>Comment l'utiliser :</b></p>
+<ol>
+<li>Appuyez une fois sur Alt+Windows+P. Le menu s'ouvre sur son premier élément.</li>
+<li>Appuyez sur Flèche haut ou Flèche bas pour parcourir les éléments. Origine va au premier élément et Fin va au dernier.</li>
+<li>Appuyez sur Entrée pour basculer l'interrupteur choisi. NVDA annonce son nouvel état, par exemple « Mouse tracking on », et vous revenez dans Notepad++.</li>
+<li>Choisissez Settings (Paramètres) et appuyez sur Entrée pour ouvrir plutôt les paramètres de l'extension.</li>
+<li>Appuyez sur Échap pour fermer le menu sans rien modifier.</li>
+</ol>
+</div>
+<br>
+
+<div class="feature-item">
+<h3>Activer et désactiver l'extension</h3>
+<br>
+<p>Appuyez deux fois sur Alt+Windows+P pour désactiver toute l'extension. NVDA annonce « Absolute Notepad++ off » et Notepad++ se comporte normalement avec NVDA. Appuyez deux fois sur la même touche pour entendre « Absolute Notepad++ on » et réactiver toutes les fonctionnalités. C'est la seule touche qui reste active lorsque l'extension est désactivée.</p>
+</div>
+<br>
+
+<div class="feature-item">
+<h3>Corriger l'ouverture lente des fichiers</h3>
+<br>
+<p>Pendant que Notepad++ charge un fichier volumineux, NVDA peut se figer parce qu'il continue de demander à Notepad++ des informations qu'il ne peut pas fournir. Lorsque cette option est activée, NVDA ne les demande plus et le blocage à l'ouverture des fichiers disparaît. Cette option est activée par défaut.</p>
+</div>
+<br>
+
+<div class="feature-item">
+<h3>Numéros de signet</h3>
+<br>
+<p>Les signets sont numérotés selon leur ordre dans le fichier, de haut en bas. La première ligne marquée d'un signet est le signet 1, la suivante le signet 2, et ainsi de suite.</p>
+<br>
+<p><b>Exemple :</b> un fichier comporte des signets aux lignes 4, 10 et 30. Appuyer sur F2 sur la ligne 4 vous amène à la ligne 10 et NVDA annonce « Signet 2 ».</p>
+<br>
+<ol>
+<li>Placez-vous sur une ligne et appuyez sur Ctrl+F2. NVDA annonce « Signet » suivi de son numéro, par exemple « Signet 3 ».</li>
+<li>Appuyez de nouveau sur Ctrl+F2 sur la même ligne pour supprimer le signet. NVDA annonce par exemple « Signet 3 supprimé ».</li>
+<li>Appuyez sur F2 pour aller au signet suivant, ou sur Maj+F2 pour aller au précédent.</li>
+<li>Après le saut, NVDA annonce le numéro du signet ou lit le texte de la ligne, selon le réglage « On jump, say » (Lors du saut, annoncer).</li>
+</ol>
+<br>
+<p>Si NVDA ne peut pas déterminer le numéro, il annonce à la place « Signet ajouté », « Signet supprimé » ou « Signet basculé ». L'option « Say bookmarks » (Annoncer les signets) active ou désactive l'ensemble de cette vocalisation ; lorsqu'elle est désactivée, les touches fonctionnent comme d'habitude dans Notepad++.</p>
+</div>
+<br>
+
+<div class="feature-item">
+<h3>Commandes de ligne</h3>
+<br>
+<p>Les commandes de ligne de Notepad++ sont silencieuses. Lorsque « Say line commands » (Annoncer les commandes de ligne) est activé, NVDA confirme chacune d'elles :</p>
+<br>
+<p>Ctrl+D annonce « Duplicated » (Dupliqué).<br>
+Ctrl+L annonce « Line cut » (Ligne coupée).<br>
+Ctrl+Maj+L annonce « Line deleted » (Ligne supprimée).<br>
+Ctrl+T annonce « Line swapped with previous » (Ligne échangée avec la précédente).<br>
+Ctrl+Maj+Flèche haut annonce « Line moved up » (Ligne déplacée vers le haut).<br>
+Ctrl+Maj+Flèche bas annonce « Line moved down » (Ligne déplacée vers le bas).</p>
+<br>
+<p>Lorsqu'une ligne ne peut plus être déplacée, parce qu'elle est déjà la première ou la dernière ligne, NVDA annonce « Cannot move » (Déplacement impossible). Cette option est activée par défaut.</p>
+</div>
+<br>
+
+<div class="feature-item">
+<h3>Mémoriser la dernière position</h3>
+<br>
+<p>L'extension mémorise la position du curseur de chaque fichier enregistré. Lorsque vous rouvrez le même fichier, le curseur revient à l'endroit où vous vous êtes arrêté et NVDA annonce « Returned to line » (Retour à la ligne) suivi du numéro de ligne.</p>
+<br>
+<p>Les fichiers sans titre comme « new 1 » ne sont pas mémorisés. L'extension conserve les positions des 500 fichiers les plus récemment utilisés.</p>
+<br>
+<p>Options associées dans le groupe Last position (Dernière position) :</p>
+<ul>
+<li><b>Remember last position (Mémoriser la dernière position) :</b> Active ou désactive la fonctionnalité.</li>
+<li><b>On open, say (À l'ouverture, annoncer) :</b> Choisissez Line number (Numéro de ligne) pour entendre « Returned to line », ou Nothing (Rien) pour rester silencieux.</li>
+<li><b>Say first line on open (Annoncer la première ligne à l'ouverture) :</b> Lorsqu'activé, NVDA lit la première ligne puis se déplace à votre position mémorisée. Lorsqu'désactivé, le curseur se déplace d'abord et NVDA lit la ligne mémorisée.</li>
+<li><b>Skip if Notepad++ keeps its session (Ignorer si Notepad++ conserve sa session) :</b> Lorsque Notepad++ restaure déjà lui-même votre dernière session ou instantané, l'extension s'efface.</li>
+</ul>
+</div>
+<br>
+
+<div class="feature-item">
+<h3>Enregistrement automatique</h3>
+<br>
+<p><b>Save when closing (Enregistrer à la fermeture)</b> (activé par défaut) : appuyer sur Alt+F4, Ctrl+F4, Ctrl+W ou Ctrl+Maj+W enregistre d'abord le fichier courant s'il contient des modifications non enregistrées, puis le ferme. Si Notepad++ demande encore « Save file ... ? » pour un fichier nommé, l'extension répond Oui à votre place. Si cette réponse ne fonctionne pas, NVDA annonce la question afin que vous puissiez répondre vous-même. Les fichiers sans titre ne sont jamais enregistrés automatiquement.</p>
+<br>
+<p><b>Save every few minutes (Enregistrer toutes les quelques minutes)</b> (désactivé par défaut) : enregistre le fichier nommé courant à intervalles réguliers. Choisissez l'intervalle en Minutes : 1, 2, 3, 5, 10, 15 ou 30. Si une boîte de dialogue est ouverte au moment prévu, l'extension réessaiera un peu plus tard.</p>
+</div>
+<br>
+
+<div class="feature-item">
+<h3>Ne garder que l'onglet le plus récent</h3>
+<br>
+<p>Lorsque cette option est activée (par défaut), chaque fois qu'un fichier est affiché, tous les autres onglets sont fermés à l'aide de la commande propre à Notepad++ Fermer tous les documents sauf l'actuel. Seul l'onglet que vous venez d'ouvrir reste ouvert.</p>
+</div>
+<br>
+
+<div class="feature-item">
+<h3>Chaque fichier dans sa propre fenêtre</h3>
+<br>
+<p>Cette option fait en sorte que Notepad++ ouvre chaque fichier dans une fenêtre distincte plutôt que dans un nouvel onglet. Utilisez Alt+` et Alt+Maj+` pour naviguer entre les fenêtres.</p>
+<br>
+<ol>
+<li>Activez « Each file in its own window » (Chaque fichier dans sa propre fenêtre) dans le menu ou dans les paramètres.</li>
+<li>Fermez Notepad++. L'extension modifie la configuration de Notepad++ à ce moment précis.</li>
+<li>Redémarrez Notepad++. Chaque fichier que vous ouvrirez désormais aura sa propre fenêtre.</li>
+<li>Pour revenir en arrière, désactivez l'option et fermez à nouveau Notepad++. Le comportement d'origine revient.</li>
+</ol>
+</div>
+<br>
+
+<div class="feature-item">
+<h3>Basculer entre les fenêtres Notepad++</h3>
+<br>
+<p>Alt+` passe à la fenêtre Notepad++ suivante et Alt+Maj+` à la précédente, en bouclant aux extrémités. Si une seule fenêtre Notepad++ est ouverte, NVDA annonce « No other Notepad++ window » (Aucune autre fenêtre Notepad++). Une fenêtre réduite est restaurée lorsque vous basculez vers elle.</p>
+</div>
+<br>
+
+<div class="feature-item">
+<h3>Informations vocalisées sur les onglets et les lignes</h3>
+<br>
+<p>Ces options se trouvent dans le groupe Announcements (Annonces). Elles sont toutes désactivées par défaut.</p>
+<br>
+<ul>
+<li><b>Say new tab when closing a tab (Annoncer le nouvel onglet à la fermeture d'un onglet) :</b> Après la fermeture d'un onglet, NVDA annonce par exemple « Now on notes.txt, tab 2 of 5 ».</li>
+<li><b>Say tab number on switch (Annoncer le numéro d'onglet au changement) :</b> Lors du changement d'onglet, NVDA annonce par exemple « Tab 2 of 5 ».</li>
+<li><b>Say line number, Say indent level, Say column (Annoncer le numéro de ligne, Annoncer le niveau d'indentation, Annoncer la colonne) :</b> Lorsque vous passez à une nouvelle ligne, NVDA annonce ce que vous avez choisi, par exemple « line 12, indent 2, column 5 ». Une ligne sans indentation est annoncée comme « no indent » (sans indentation).</li>
+<li><b>Mouse tracking (Suivi de la souris) :</b> Lorsqu'il est désactivé, NVDA n'annonce pas ce qui se trouve sous le pointeur de la souris dans Notepad++. Cela réduit le risque que NVDA rencontre des difficultés avec l'éditeur.</li>
+</ul>
+<br>
+<p>Vous pouvez également demander ces informations à tout moment à l'aide des quatre commandes sans touche assignée (voir Raccourcis clavier).</p>
+</div>
+<br>
+
+<div class="feature-item">
+<h3>Déplacement par mot en thaï et CJK</h3>
+<br>
+<p>Le thaï, le chinois, le japonais et le coréen s'écrivent sans espaces, de sorte que Ctrl+Flèche droite et Ctrl+Flèche gauche sautent normalement des expressions entières. Lorsque « Move by word in Thai and CJK » (Déplacement par mot en thaï et CJK) est activé, chaque pression sélectionne et vocalise exactement un mot. Cette option est désactivée par défaut.</p>
+<br>
+<ol>
+<li>Activez « Move by word in Thai and CJK » dans le menu ou dans les paramètres.</li>
+<li>Placez le curseur dans une ligne de texte en thaï ou en CJK.</li>
+<li>Appuyez sur Ctrl+Flèche droite. Le mot suivant est sélectionné et vocalisé.</li>
+<li>Continuez d'appuyer pour avancer mot par mot. En fin de ligne, le premier mot de la ligne suivante est sélectionné. Ctrl+Flèche gauche fait de même dans l'autre sens.</li>
+</ol>
+<br>
+<p>Si le découpage des mots ne peut pas être utilisé sur votre ordinateur, les touches fonctionnent comme le déplacement par mot habituel de Notepad++.</p>
+</div>
+<br>
+
+<div class="feature-item">
+<h3>Saut de phrase</h3>
+<br>
+<p>Lorsque le déplacement par mot est activé, appuyez deux fois de suite sur Ctrl+Flèche droite pour sauter au début de la phrase suivante, ou deux fois de suite sur Ctrl+Flèche gauche pour sauter au début de la phrase précédente. La phrase est vocalisée. Au bord d'une ligne, le saut se poursuit dans la ligne voisine. Cela fonctionne avec l'option « Jump by sentence when Ctrl+Left/Right is pressed twice » (Sauter par phrase lorsque Ctrl+Gauche/Droite est pressé deux fois), activée par défaut.</p>
+<br>
+<p>L'extension examine l'écriture dans la ligne et choisit elle-même les règles correspondantes :</p>
+<ul>
+<li><b>Langues avec espaces, comme l'anglais :</b> Une phrase se termine par ., ! ou ? suivi d'un espace. Un point ne termine pas une phrase après une abréviation (la liste par défaut est Mr, Ms, Mrs, Dr, St, Prof, Sr, Jr, vs, etc, e.g, i.e), après une seule lettre majuscule ou lorsque le mot suivant commence par une minuscule.</li>
+<li><b>Thaï :</b> Les phrases sont séparées par des espaces. Un segment de moins de deux mots se joint au suivant. Les finales de politesse comme ค่ะ et ครับ restent avec la phrase précédente, et les ouvertures comme คุณคะ et คุณครับ se joignent à la phrase suivante.</li>
+<li><b>Chinois, japonais et coréen :</b> Une phrase se termine par 。！？ ou . ! ?.</li>
+</ul>
+<br>
+<p><b>Comment modifier les règles de phrase :</b></p>
+<ol>
+<li>Ouvrez les paramètres en appuyant trois fois sur Alt+Windows+P, puis repérez le groupe Sentence jump (Saut de phrase).</li>
+<li>Dans « Rules for » (Règles pour), choisissez Languages with spaces (Langues avec espaces), Thai (Thaï) ou Chinese, Japanese and Korean (Chinois, japonais et coréen).</li>
+<li>Modifiez les champs : Sentence end marks (Marques de fin de phrase), Closing marks allowed after an end mark (Signes fermants autorisés après une marque de fin), Abbreviations that do not end a sentence (Abréviations ne terminant pas une phrase), Words or segments that join the next sentence (Mots ou segments rejoignant la phrase suivante), Words or segments that join the previous sentence (Mots ou segments rejoignant la phrase précédente), ainsi que la phrase la plus courte en mots ou en caractères. Saisir 1 pour la phrase la plus courte désactive la fusion.</li>
+<li>Les champs qui ne s'appliquent pas à la langue choisie sont grisés. Chaque langue conserve ses propres valeurs.</li>
+<li>Appuyez sur OK pour enregistrer.</li>
+</ol>
+</div>
+<br>
+
+<div class="feature-item">
+<h3>Corriger la dernière ligne vide</h3>
+<br>
+<p>Lorsqu'un fichier se termine par une ligne vide, le curseur de revue ne peut généralement pas l'atteindre, car NVDA refuse de passer de la dernière ligne de texte à la ligne vide. Lorsque cette option est activée (par défaut), le 9 du pavé numérique en disposition bureau, ou NVDA+Flèche bas en disposition portable, amène le curseur de revue sur cette dernière ligne vide et NVDA la lit.</p>
+</div>
+<br>
+
+<div class="feature-item">
+<h3>Paramètres</h3>
+<br>
+<p>Ouvrez les paramètres en appuyant trois fois sur Alt+Windows+P, ou recherchez Absolute Notepad++ dans la boîte de dialogue Paramètres de NVDA. La page contient :</p>
+<br>
+<ul>
+<li>Enable Absolute Notepad++ (Activer Absolute Notepad++)</li>
+<li>Fix slow file open (Corriger l'ouverture lente des fichiers)</li>
+<li>Fix last blank line (numpad 9) (Corriger la dernière ligne vide [pavé numérique 9])</li>
+<li>Move by word in Thai and CJK (Ctrl+Left/Right) (Déplacement par mot en thaï et CJK [Ctrl+Gauche/Droite])</li>
+<li>Groupe Sentence jump (Saut de phrase), avec les règles décrites ci-dessus</li>
+<li>Groupe Bookmarks (Signets) : Say bookmarks (Annoncer les signets) et On jump, say (Lors du saut, annoncer) (Bookmark number [Numéro de signet] ou Line text [Texte de ligne])</li>
+<li>Say line commands (Annoncer les commandes de ligne)</li>
+<li>Groupe Last position (Dernière position) : Remember last position (Mémoriser la dernière position), On open, say (À l'ouverture, annoncer) (Line number [Numéro de ligne] ou Nothing [Rien]), Say first line on open (Annoncer la première ligne à l'ouverture), Skip if Notepad++ keeps its session (Ignorer si Notepad++ conserve sa session)</li>
+<li>Groupe Saving (Enregistrement) : Save when closing (Enregistrer à la fermeture), Save every few minutes (Enregistrer toutes les quelques minutes), Minutes (Minutes)</li>
+<li>Groupe Tabs (Onglets) : Keep newest tab only (Ne garder que l'onglet le plus récent), Each file in its own window (Chaque fichier dans sa propre fenêtre)</li>
+<li>Groupe Announcements (Annonces) : Say new tab when closing a tab (Annoncer le nouvel onglet à la fermeture d'un onglet), Say tab number on switch (Annoncer le numéro d'onglet au changement), Say line number (Annoncer le numéro de ligne), Say indent level (Annoncer le niveau d'indentation), Say column (Annoncer la colonne), Mouse tracking (Suivi de la souris)</li>
+</ul>
+<br>
+<p>Vos choix sont enregistrés dans le dossier ChaiChaimee à l'intérieur de votre dossier de configuration NVDA.</p>
+</div>
+
+<br><br>
+<h2>Soutenez-moi</h2>
+    <p>Si cet outil vous a facilité la tâche, envisagez de soutenir la prochaine mise à jour avec un petit don.</p>
+<br>
+<p>
+  <a href="https://buy.stripe.com/dRm9AU1xQ3Ds22N6VK1VK01">
+    <img src="https://img.shields.io/badge/Donate-Support%20Me-blue?style=for-the-badge&logo=stripe" alt="Soutenez-moi">
+  </a>
+</p>
+<br>
+<p>Votre soutien compte énormément. Construisons ensemble quelque chose de formidable</p>
+<br>
+  <div class="footer-note">
+<p>&copy; 2026 Extension NVDA Chai Chaimee Publiée sous licence GNU GPL</p>
+</div>
+
+</div> <!-- End container -->
+</body>
+</html>

@@ -1,0 +1,268 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: AbsoluteNotepadPlusPlus 2027.1.0\n"
+"Report-Msgid-Bugs-To: chaicm75@gmail.com\n"
+"POT-Creation-Date: 2026-12-17 11:53+0700\n"
+"PO-Revision-Date: \n"
+"Last-Translator: chaiBot and Malee Yamazaki\n"
+"Language-Team: Thai\n"
+"Language: th\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: ChaiBot Addon\n"
+
+#: settingsPanel.py:166
+msgid "Abbreviations that do not end a sentence, separated by spaces:"
+msgstr "คำย่อที่ไม่ใช่จุดสิ้นสุดประโยค คั่นด้วยช่องว่าง:"
+
+#: addonCore.py:33
+#: menuDialog.py:19
+#: settingsPanel.py:16
+msgid "Absolute Notepad++"
+msgstr "แอบโซลูท โน้ตแพดพลัสพลัส"
+
+#: addonCore.py:87
+msgid "Absolute Notepad++ off"
+msgstr "ปิดแอบโซลูท โน้ตแพดพลัสพลัส"
+
+#: addonCore.py:87
+msgid "Absolute Notepad++ on"
+msgstr "เปิดแอบโซลูท โน้ตแพดพลัสพลัส"
+
+#: settingsPanel.py:118
+msgid "Announcements"
+msgstr "การประกาศ"
+
+#: settingsPanel.py:50
+msgid "Bookmark number"
+msgstr "หมายเลขบุ๊กมาร์ก"
+
+#: settingsPanel.py:39
+msgid "Bookmarks"
+msgstr "บุ๊กมาร์ก"
+
+#: settingsPanel.py:157
+msgid "Chinese, Japanese and Korean"
+msgstr "จีน ญี่ปุ่น และเกาหลี"
+
+#: settingsPanel.py:165
+msgid "Closing marks allowed after an end mark:"
+msgstr "อนุญาตเครื่องหมายปิดท้ายหลังเครื่องหมายสิ้นสุด:"
+
+#: menuDialog.py:33
+#: settingsPanel.py:114
+msgid "Each file in its own window"
+msgstr "แต่ละไฟล์อยู่ในหน้าต่างของตนเอง"
+
+#: settingsPanel.py:21
+msgid "Enable Absolute Notepad++"
+msgstr "เปิดใช้งานแอบโซลูท โน้ตแพดพลัสพลัส"
+
+#: menuDialog.py:29
+msgid "Fix last blank line"
+msgstr "แก้ไขบรรทัดว่างสุดท้าย"
+
+#: settingsPanel.py:29
+msgid "Fix last blank line (numpad 9)"
+msgstr "แก้ไขบรรทัดว่างสุดท้าย (แป้นตัวเลข 9)"
+
+#: menuDialog.py:34
+#: settingsPanel.py:25
+msgid "Fix slow file open"
+msgstr "แก้ไขปัญหาเปิดไฟล์ช้า"
+
+#: settingsPanel.py:146
+msgid "Jump by sentence when Ctrl+Left/Right is pressed twice"
+msgstr "ข้ามทีละประโยคเมื่อกด Ctrl+ซ้าย/ขวา สองครั้ง"
+
+#: menuDialog.py:32
+#: settingsPanel.py:110
+msgid "Keep newest tab only"
+msgstr "เก็บเฉพาะแท็บใหม่ล่าสุดเท่านั้น"
+
+#: settingsPanel.py:155
+msgid "Languages with spaces, such as English"
+msgstr "ภาษาที่มีช่องว่าง เช่น ภาษาอังกฤษ"
+
+#: settingsPanel.py:59
+msgid "Last position"
+msgstr "ตำแหน่งล่าสุด"
+
+#: settingsPanel.py:70
+msgid "Line number"
+msgstr "หมายเลขบรรทัด"
+
+#: settingsPanel.py:50
+msgid "Line text"
+msgstr "ข้อความในบรรทัด"
+
+#: settingsPanel.py:97
+msgid "Minutes:"
+msgstr "นาที:"
+
+#: menuDialog.py:26
+#: settingsPanel.py:129
+msgid "Mouse tracking"
+msgstr "การติดตามเมาส์"
+
+#: menuDialog.py:28
+msgid "Move by word in Thai and CJK"
+msgstr "ย้ายทีละคำในภาษาไทยและ CJK"
+
+#: settingsPanel.py:33
+msgid "Move by word in Thai and CJK (Ctrl+Left/Right)"
+msgstr "ย้ายทีละคำในภาษาไทยและ CJK (Ctrl+ซ้าย/ขวา)"
+
+#: addonCore.py:104
+msgid "No other Notepad++ window"
+msgstr "ไม่มีหน้าต่าง Notepad++ อื่น"
+
+#: settingsPanel.py:70
+msgid "Nothing"
+msgstr "ไม่มี"
+
+#: settingsPanel.py:48
+msgid "On jump, say:"
+msgstr "เมื่อกระโดด, แจ้งว่า:"
+
+#: settingsPanel.py:68
+msgid "On open, say:"
+msgstr "เมื่อเปิด, แจ้งว่า:"
+
+#: addonCore.py:63
+msgid "Opens the menu; pressed twice, switches the add-on on or off; pressed three times, opens the settings"
+msgstr "เปิดเมนู; กดสองครั้ง, เปิดหรือปิดส่วนเสริม; กดสามครั้ง, เปิดการตั้งค่า"
+
+#: menuDialog.py:30
+#: settingsPanel.py:64
+msgid "Remember last position"
+msgstr "จำตำแหน่งล่าสุด"
+
+#: settingsPanel.py:152
+msgid "Rules for:"
+msgstr "กฎสำหรับ:"
+
+#: settingsPanel.py:93
+msgid "Save every few minutes"
+msgstr "บันทึกทุกๆ ไม่กี่นาที"
+
+#: menuDialog.py:31
+#: settingsPanel.py:89
+msgid "Save when closing"
+msgstr "บันทึกเมื่อปิด"
+
+#: settingsPanel.py:84
+msgid "Saving"
+msgstr "การบันทึก"
+
+#: menuDialog.py:23
+#: settingsPanel.py:44
+msgid "Say bookmarks"
+msgstr "แจ้งที่คั่นหน้า"
+
+#: menuDialog.py:22
+#: settingsPanel.py:128
+msgid "Say column"
+msgstr "แจ้งคอลัมน์"
+
+#: settingsPanel.py:76
+msgid "Say first line on open"
+msgstr "แจ้งบรรทัดแรกเมื่อเปิด"
+
+#: menuDialog.py:21
+#: settingsPanel.py:127
+msgid "Say indent level"
+msgstr "แจ้งระดับการเยื้อง"
+
+#: menuDialog.py:24
+#: settingsPanel.py:56
+msgid "Say line commands"
+msgstr "อ่านคำสั่งบรรทัด"
+
+#: menuDialog.py:20
+#: settingsPanel.py:126
+msgid "Say line number"
+msgstr "แจ้งหมายเลขบรรทัด"
+
+#: menuDialog.py:27
+#: settingsPanel.py:124
+msgid "Say new tab when closing a tab"
+msgstr "แจ้งแท็บใหม่เมื่อปิดแท็บ"
+
+#: menuDialog.py:25
+#: settingsPanel.py:125
+msgid "Say tab number on switch"
+msgstr "แจ้งหมายเลขแท็บเมื่อสลับ"
+
+#: addonCore.py:122
+msgid "Says line number, indent level and column"
+msgstr "แจ้งหมายเลขบรรทัด ระดับการเยื้อง และคอลัมน์"
+
+#: addonCore.py:118
+msgid "Says the column"
+msgstr "แจ้งคอลัมน์"
+
+#: addonCore.py:114
+msgid "Says the indent level"
+msgstr "แจ้งระดับการเยื้อง"
+
+#: addonCore.py:110
+msgid "Says the line number"
+msgstr "แจ้งหมายเลขบรรทัด"
+
+#: settingsPanel.py:164
+msgid "Sentence end marks:"
+msgstr "เครื่องหมายสิ้นสุดประโยค:"
+
+#: settingsPanel.py:141
+msgid "Sentence jump"
+msgstr "ข้ามประโยค"
+
+#: menuDialog.py:61
+msgid "Settings"
+msgstr "การตั้งค่า"
+
+#: settingsPanel.py:174
+msgid "Shortest sentence in characters (1 turns merging off):"
+msgstr "ประโยคที่สั้นที่สุดเป็นตัวอักษร (1 หมายถึงปิดการรวม):"
+
+#: settingsPanel.py:173
+msgid "Shortest sentence in words (1 turns merging off):"
+msgstr "ประโยคที่สั้นที่สุดเป็นคำ (1 หมายถึงปิดการรวม):"
+
+#: settingsPanel.py:80
+msgid "Skip if Notepad++ keeps its session"
+msgstr "ข้ามหาก Notepad++ คงเซสชันไว้"
+
+#: addonCore.py:93
+msgid "Switches to the next Notepad++ window"
+msgstr "สลับไปยังหน้าต่าง Notepad++ ถัดไป"
+
+#: addonCore.py:97
+msgid "Switches to the previous Notepad++ window"
+msgstr "สลับไปยังหน้าต่าง Notepad++ ก่อนหน้า"
+
+#: settingsPanel.py:105
+msgid "Tabs"
+msgstr "แท็บ"
+
+#: settingsPanel.py:156
+msgid "Thai"
+msgstr "ไทย"
+
+#: settingsPanel.py:167
+msgid "Words or segments that join the next sentence, separated by spaces:"
+msgstr "คำหรือส่วนที่เชื่อมกับประโยคถัดไป คั่นด้วยช่องว่าง:"
+
+#: settingsPanel.py:168
+msgid "Words or segments that join the previous sentence, separated by spaces:"
+msgstr "คำหรือส่วนที่เชื่อมกับประโยคก่อนหน้า คั่นด้วยช่องว่าง:"
+
+#: menuDialog.py:39
+msgid "off"
+msgstr "ปิด"
+
+#: menuDialog.py:39
+msgid "on"
+msgstr "เปิด"

@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>AbsoluteNotepadPlusPlus ส่วนเสริม NVDA</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    padding: 20px;
+    background-color: #f4f4f4;
+}
+.container {
+    max-width: 800px;
+    margin: auto;
+    background: #fff;
+    padding: 20px 40px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+h1, h2, h3 {
+    text-align: center;
+}
+b {
+    font-weight: bold;
+}
+.section {
+    margin-bottom: 30px;
+}
+.nvda-logo {
+    display: block;
+    margin: 0 auto 20px;
+    width: 120px;
+    height: auto;
+}
+.hotkey {
+    background: #f8f9fa;
+    border-left: 4px solid #3498db;
+    padding: 15px;
+    margin: 15px 0;
+    border-radius: 0 4px 4px 0;
+}
+.tap-explanation {
+    background: #e8f4fc;
+    padding: 15px;
+    border-radius: 5px;
+    margin: 10px 0;
+}
+.feature-item {
+    margin: 15px 0;
+    padding-left: 10px;
+}
+.note {
+    background: #fff3cd;
+    border-left: 4px solid #ffc107;
+    padding: 12px;
+    margin: 15px 0;
+    border-radius: 0 4px 4px 0;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<div class="section">
+    <img src="https://www.nvaccess.org/files/nvda/documentation/userGuide/images/nvda.ico" alt="โลโก้ NVDA" class="nvda-logo">
+    <h1>AbsoluteNotepadPlusPlus</h1>
+    <br>
+    <p style="text-align: center;">ทำให้ Notepad++ รวดเร็ว อ่านออกเสียง และใช้งานง่าย: บุ๊กมาร์กแบบมีหมายเลข, จดจำตำแหน่งล่าสุด, บันทึกอัตโนมัติ และการเลื่อนทีละคำภาษาไทย</p>
+</div>
+<br>
+<div class="section">
+    <p style="text-align: center;"><b>ผู้พัฒนา:</b> chai chaimee</p>
+    <p style="text-align: center;"><b>url:</b> https://github.com/chaichaimee/AbsoluteNotepadPlusPlus</p>
+</div>
+<br>
+
+<div class="section">
+<h2>บทนำ</h2>
+<br>
+<p>Absolute Notepad++ ช่วยให้ Notepad++ ทำงานได้เร็วขึ้นและใช้งานร่วมกับ NVDA ได้สะดวกยิ่งขึ้น โดยจะช่วยป้องกันไม่ให้ NVDA ค้างขณะเปิดไฟล์ บอกหมายเลขของบุ๊กมาร์กแต่ละจุด ยืนยันคำสั่งจัดการบรรทัด เช่น ทำซ้ำ ตัด และย้าย จดจำตำแหน่งที่คุณหยุดอ่านในทุกไฟล์ บันทึกงานให้อัตโนมัติ และจัดระเบียบแท็บให้เรียบร้อย</p>
+<br>
+<p>นอกจากนี้ยังช่วยให้คุณสามารถเลื่อนทีละคำในข้อความภาษาไทย จีน ญี่ปุ่น และเกาหลี รวมถึงกระโดดจากประโยคหนึ่งไปยังอีกประโยคหนึ่งได้ ทุกฟีเจอร์สามารถเปิดหรือปิดได้จากเมนูด่วนหรือหน้าการตั้งค่า เพื่อให้ส่วนเสริมทำงานตามที่คุณต้องการ</p>
+<br>
+<p>ส่วนเสริมนี้จะทำงานเฉพาะเมื่อหน้าต่าง Notepad++ ถูกโฟกัสอยู่เท่านั้น ในโปรแกรมอื่น ๆ ปุ่มลัดของส่วนเสริมจะไม่มีผลใด ๆ</p>
+</div>
+<br>
+
+<div class="section">
+<h2>ปุ่มลัด</h2>
+<br>
+
+<div class="hotkey">
+<b>Alt+Windows+P</b><br>
+กด 1 ครั้ง : เปิดเมนู Absolute Notepad++<br>
+กด 2 ครั้ง : เปิดหรือปิดการทำงานของส่วนเสริม<br>
+กด 3 ครั้ง : เปิดการตั้งค่าส่วนเสริม
+</div>
+
+<div class="hotkey">
+<b>Alt+`</b><br>
+สลับไปยังหน้าต่าง Notepad++ ถัดไป
+</div>
+
+<div class="hotkey">
+<b>Alt+Shift+`</b><br>
+สลับไปยังหน้าต่าง Notepad++ ก่อนหน้า
+</div>
+
+<div class="hotkey">
+<b>Ctrl+F2</b><br>
+เพิ่มหรือลบบุ๊กมาร์กในบรรทัดปัจจุบันและฟังหมายเลขบุ๊กมาร์ก
+</div>
+
+<div class="hotkey">
+<b>F2</b><br>
+ไปยังบุ๊กมาร์กถัดไปและฟังหมายเลขหรือเนื้อหาบรรทัด
+</div>
+
+<div class="hotkey">
+<b>Shift+F2</b><br>
+ไปยังบุ๊กมาร์กก่อนหน้าและฟังหมายเลขหรือเนื้อหาบรรทัด
+</div>
+
+<div class="hotkey">
+<b>Ctrl+Right Arrow (ลูกศรขวา)</b><br>
+เลื่อนไปยังคำถัดไป โดยแยกคำภาษาไทยและ CJK (เมื่อเปิดใช้งาน)<br>
+กดสองครั้งติดกัน : กระโดดไปยังประโยคถัดไป
+</div>
+
+<div class="hotkey">
+<b>Ctrl+Left Arrow (ลูกศรซ้าย)</b><br>
+เลื่อนไปยังคำก่อนหน้า โดยแยกคำภาษาไทยและ CJK (เมื่อเปิดใช้งาน)<br>
+กดสองครั้งติดกัน : กระโดดไปยังประโยคก่อนหน้า
+</div>
+
+<div class="hotkey">
+<b>Numpad 9 (ผังแป้นพิมพ์เดสก์ท็อป) หรือ NVDA+Down Arrow (ผังแป้นพิมพ์แล็ปท็อป)</b><br>
+เลื่อนเคอร์เซอร์ตรวจสอบ (review cursor) ไปยังบรรทัดถัดไป รวมถึงบรรทัดว่างบรรทัดสุดท้าย
+</div>
+
+<div class="hotkey">
+<b>Ctrl+D</b><br>
+ทำซ้ำบรรทัดหรือข้อความที่เลือก และอ่านว่า "ทำซ้ำแล้ว" (Duplicated)
+</div>
+
+<div class="hotkey">
+<b>Ctrl+L</b><br>
+ตัดบรรทัดปัจจุบัน และอ่านว่า "ตัดบรรทัดแล้ว" (Line cut)
+</div>
+
+<div class="hotkey">
+<b>Ctrl+Shift+L</b><br>
+ลบบรรทัดปัจจุบัน และอ่านว่า "ลบบรรทัดแล้ว" (Line deleted)
+</div>
+
+<div class="hotkey">
+<b>Ctrl+T</b><br>
+สลับบรรทัดปัจจุบันกับบรรทัดก่อนหน้า และอ่านว่า "สลับบรรทัดกับก่อนหน้าแล้ว" (Line swapped with previous)
+</div>
+
+<div class="hotkey">
+<b>Ctrl+Shift+Up Arrow (ลูกศรขึ้น)</b><br>
+ย้ายบรรทัดขึ้น และอ่านว่า "ย้ายบรรทัดขึ้นแล้ว" (Line moved up)
+</div>
+
+<div class="hotkey">
+<b>Ctrl+Shift+Down Arrow (ลูกศรลง)</b><br>
+ย้ายบรรทัดลง และอ่านว่า "ย้ายบรรทัดลงแล้ว" (Line moved down)
+</div>
+
+<div class="hotkey">
+<b>Alt+F4, Ctrl+F4, Ctrl+W, Ctrl+Shift+W</b><br>
+บันทึกไฟล์ปัจจุบัน จากนั้นปิด
+</div>
+
+<div class="hotkey">
+<b>คำสั่งที่ไม่มีปุ่มลัดเริ่มต้น</b><br>
+อ่านหมายเลขบรรทัด (Say the line number)<br>
+อ่านระดับการเยื้อง (Say the indent level)<br>
+อ่านคอลัมน์ (Say the column)<br>
+อ่านหมายเลขบรรทัด ระดับการเยื้อง และคอลัมน์ (Say the line number, indent level and column)<br>
+<br>
+คุณสามารถกำหนดปุ่มลัดให้กับคำสั่งเหล่านี้ได้ในกล่องโต้ตอบ Input Gestures ของ NVDA ภายใต้หมวดหมู่ Absolute Notepad++
+</div>
+</div>
+<br>
+
+<div class="section">
+<h2>ฟีเจอร์</h2>
+<br>
+
+<div class="feature-item">
+<h3>เมนูด่วน (Quick Menu)</h3>
+<br>
+<p>กด Alt+Windows+P หนึ่งครั้งเพื่อเปิดรายการสวิตช์ขนาดเล็ก แต่ละรายการจะถูกอ่านออกเสียงพร้อมสถานะปัจจุบัน เช่น "Say bookmarks on"</p>
+<br>
+<p>รายการในเมนูเรียงตามลำดับดังนี้: Absolute Notepad++, Say line number, Say indent level, Say column, Say bookmarks, Say line commands, Say tab number on switch, Mouse tracking, Say new tab when closing a tab, Move by word in Thai and CJK, Fix last blank line, Remember last position, Save when closing, Keep newest tab only, Each file in its own window, Fix slow file open และ Settings</p>
+<br>
+<p><b>วิธีใช้งาน:</b></p>
+<ol>
+<li>กด Alt+Windows+P หนึ่งครั้ง เมนูจะเปิดขึ้นที่รายการแรก</li>
+<li>กดลูกศรขึ้นหรือลงเพื่อเลื่อนดูรายการต่าง ๆ กด Home เพื่อไปรายการแรก และ End เพื่อไปรายการสุดท้าย</li>
+<li>กด Enter เพื่อสลับสถานะของรายการที่เลือก NVDA จะอ่านสถานะใหม่ เช่น "Mouse tracking on" แล้วนำคุณกลับไปยัง Notepad++</li>
+<li>เลือก Settings แล้วกด Enter เพื่อเปิดหน้าการตั้งค่าส่วนเสริม</li>
+<li>กด Escape เพื่อปิดเมนูโดยไม่เปลี่ยนแปลงอะไร</li>
+</ol>
+</div>
+<br>
+
+<div class="feature-item">
+<h3>การเปิดและปิดส่วนเสริม</h3>
+<br>
+<p>กด Alt+Windows+P สองครั้งเพื่อปิดการทำงานของส่วนเสริมทั้งหมด NVDA จะอ่านว่า "Absolute Notepad++ off" และ Notepad++ จะทำงานตามปกติร่วมกับ NVDA กดปุ่มเดิมซ้ำสองครั้งอีกครั้งเพื่อฟัง "Absolute Notepad++ on" และเปิดฟีเจอร์ทั้งหมดกลับมา ปุ่มนี้เป็นปุ่มเดียวที่ยังคงทำงานอยู่เมื่อปิดส่วนเสริม</p>
+</div>
+<br>
+
+<div class="feature-item">
+<h3>แก้ไขปัญหาเปิดไฟล์ช้า (Fix Slow File Open)</h3>
+<br>
+<p>ขณะที่ Notepad++ กำลังโหลดไฟล์ขนาดใหญ่ NVDA อาจค้างได้เนื่องจากพยายามขอข้อมูลจาก Notepad++ ที่ยังไม่พร้อมตอบกลับ เมื่อเปิดใช้งานตัวเลือกนี้ NVDA จะหยุดขอข้อมูลในจังหวะดังกล่าว ทำให้อาการค้างขณะเปิดไฟล์หายไป ตัวเลือกนี้เปิดใช้งานเป็นค่าเริ่มต้น</p>
+</div>
+<br>
+
+<div class="feature-item">
+<h3>หมายเลขบุ๊กมาร์ก (Bookmark Numbers)</h3>
+<br>
+<p>บุ๊กมาร์กจะถูกกำหนดหมายเลขตามลำดับที่อยู่ในไฟล์จากบนลงล่าง บรรทัดแรกที่มีบุ๊กมาร์กคือ Bookmark 1 บรรทัดถัดไปคือ Bookmark 2 และเรียงต่อไปเรื่อย ๆ</p>
+<br>
+<p><b>ตัวอย่าง:</b> ไฟล์มีบุ๊กมาร์กอยู่ที่บรรทัด 4, 10 และ 30 การกด F2 ที่บรรทัด 4 จะพาคุณไปยังบรรทัด 10 และ NVDA จะอ่านว่า "Bookmark 2"</p>
+<br>
+<ol>
+<li>เลื่อนไปยังบรรทัดที่ต้องการแล้วกด Ctrl+F2 NVDA จะอ่าน "Bookmark" ตามด้วยหมายเลข เช่น "Bookmark 3"</li>
+<li>กด Ctrl+F2 อีกครั้งที่บรรทัดเดิมเพื่อลบบุ๊กมาร์ก NVDA จะอ่านเช่น "Bookmark 3 removed"</li>
+<li>กด F2 เพื่อไปยังบุ๊กมาร์กถัดไป หรือ Shift+F2 เพื่อไปยังบุ๊กมาร์กก่อนหน้า</li>
+<li>หลังจากกระโดดไปแล้ว NVDA จะอ่านหมายเลขบุ๊กมาร์กหรืออ่านข้อความในบรรทัดนั้น ขึ้นอยู่กับการตั้งค่า "On jump, say"</li>
+</ol>
+<br>
+<p>หาก NVDA ไม่สามารถคำนวณหมายเลขได้ จะอ่านว่า "Bookmark added", "Bookmark removed" หรือ "Bookmark toggled" แทน ตัวเลือก "Say bookmarks" ใช้เปิดหรือปิดการอ่านออกเสียงทั้งหมดนี้ เมื่อปิดไว้ ปุ่มลัดจะทำงานตามปกติของ Notepad++</p>
+</div>
+<br>
+
+<div class="feature-item">
+<h3>คำสั่งจัดการบรรทัด (Line Commands)</h3>
+<br>
+<p>ปกติคำสั่งจัดการบรรทัดของ Notepad++ จะไม่มีเสียงแจ้งเตือน เมื่อเปิด "Say line commands" NVDA จะยืนยันแต่ละคำสั่งให้:</p>
+<br>
+<p>Ctrl+D อ่าน "Duplicated" (ทำซ้ำแล้ว)<br>
+Ctrl+L อ่าน "Line cut" (ตัดบรรทัดแล้ว)<br>
+Ctrl+Shift+L อ่าน "Line deleted" (ลบบรรทัดแล้ว)<br>
+Ctrl+T อ่าน "Line swapped with previous" (สลับบรรทัดกับก่อนหน้าแล้ว)<br>
+Ctrl+Shift+Up Arrow อ่าน "Line moved up" (ย้ายบรรทัดขึ้นแล้ว)<br>
+Ctrl+Shift+Down Arrow อ่าน "Line moved down" (ย้ายบรรทัดลงแล้ว)</p>
+<br>
+<p>เมื่อไม่สามารถย้ายบรรทัดไปต่อได้ เนื่องจากเป็นบรรทัดแรกหรือบรรทัดสุดท้ายแล้ว NVDA จะอ่านว่า "Cannot move" ตัวเลือกนี้เปิดใช้งานเป็นค่าเริ่มต้น</p>
+</div>
+<br>
+
+<div class="feature-item">
+<h3>จดจำตำแหน่งล่าสุด (Remember Last Position)</h3>
+<br>
+<p>ส่วนเสริมจะจดจำตำแหน่งเคอร์เซอร์ของแต่ละไฟล์ที่บันทึกไว้ เมื่อคุณเปิดไฟล์เดิมอีกครั้ง เคอร์เซอร์จะกลับไปยังจุดที่คุณหยุดไว้ และ NVDA จะอ่านว่า "Returned to line" ตามด้วยหมายเลขบรรทัด</p>
+<br>
+<p>ไฟล์ที่ยังไม่ได้ตั้งชื่อ เช่น "new 1" จะไม่ถูกจดจำ ส่วนเสริมจะเก็บตำแหน่งของไฟล์ที่ใช้งานล่าสุดจำนวน 500 ไฟล์</p>
+<br>
+<p>ตัวเลือกที่เกี่ยวข้องในกลุ่ม Last position:</p>
+<ul>
+<li><b>Remember last position:</b> เปิดหรือปิดฟีเจอร์นี้</li>
+<li><b>On open, say:</b> เลือก Line number เพื่อฟัง "Returned to line" หรือเลือก Nothing เพื่อไม่ให้พูดอะไร</li>
+<li><b>Say first line on open:</b> เมื่อเปิดใช้งาน NVDA จะอ่านบรรทัดแรกก่อนแล้วจึงเลื่อนไปยังตำแหน่งที่จำไว้ เมื่อปิดไว้ เคอร์เซอร์จะเลื่อนก่อนแล้ว NVDA จะอ่านบรรทัดที่จำไว้</li>
+<li><b>Skip if Notepad++ keeps its session:</b> เมื่อ Notepad++ กู้คืนเซสชันล่าสุดหรือสแนปช็อตเองอยู่แล้ว ส่วนเสริมจะหลีกทางให้ไม่ทำงานทับซ้อน</li>
+</ul>
+</div>
+<br>
+
+<div class="feature-item">
+<h3>การบันทึกอัตโนมัติ (Automatic Saving)</h3>
+<br>
+<p><b>Save when closing</b> (เปิดเป็นค่าเริ่มต้น): การกด Alt+F4, Ctrl+F4, Ctrl+W หรือ Ctrl+Shift+W จะบันทึกไฟล์ปัจจุบันก่อนหากมีการเปลี่ยนแปลงที่ยังไม่ได้บันทึก จากนั้นจึงปิดไฟล์ หาก Notepad++ ยังคงถามว่า "Save file ... ?" สำหรับไฟล์ที่มีชื่อแล้ว ส่วนเสริมจะตอบ Yes ให้คุณ หากการตอบนั้นไม่ทำงาน NVDA จะอ่านคำถามเพื่อให้คุณตอบด้วยตนเอง ไฟล์ที่ยังไม่ได้ตั้งชื่อจะไม่ถูกบันทึกอัตโนมัติ</p>
+<br>
+<p><b>Save every few minutes</b> (ปิดเป็นค่าเริ่มต้น): บันทึกไฟล์ที่มีชื่อปัจจุบันตามเวลาที่กำหนด เลือกระยะเวลาได้ใน Minutes: 1, 2, 3, 5, 10, 15 หรือ 30 นาที หากมีกล่องโต้ตอบเปิดอยู่เมื่อถึงเวลา ส่วนเสริมจะลองบันทึกใหม่อีกครั้งในภายหลัง</p>
+</div>
+<br>
+
+<div class="feature-item">
+<h3>เก็บไว้เฉพาะแท็บล่าสุด (Keep Newest Tab Only)</h3>
+<br>
+<p>เมื่อเปิดตัวเลือกนี้ (ค่าเริ่มต้น) ทุกครั้งที่มีไฟล์แสดงขึ้นมา แท็บอื่น ๆ ทั้งหมดจะถูกปิดโดยใช้คำสั่ง Close All but Current Document ของ Notepad++ เอง เหลือไว้เฉพาะไฟล์ที่คุณเพิ่งเปิดล่าสุดเท่านั้น</p>
+</div>
+<br>
+
+<div class="feature-item">
+<h3>เปิดแต่ละไฟล์ในหน้าต่างของตัวเอง (Each File in Its Own Window)</h3>
+<br>
+<p>ตัวเลือกนี้ทำให้ Notepad++ เปิดทุกไฟล์ในหน้าต่างแยกต่างหากแทนการเปิดเป็นแท็บใหม่ ใช้ Alt+` และ Alt+Shift+` เพื่อสลับไปมาระหว่างหน้าต่าง</p>
+<br>
+<ol>
+<li>เปิด "Each file in its own window" ในเมนูหรือในการตั้งค่า</li>
+<li>ปิด Notepad++ ส่วนเสริมจะแก้ไขการตั้งค่าของ Notepad++ ในจังหวะนั้น</li>
+<li>เปิด Notepad++ ใหม่อีกครั้ง ทุกไฟล์ที่คุณเปิดต่อจากนี้จะมีหน้าต่างของตัวเอง</li>
+<li>หากต้องการกลับไปใช้แบบเดิม ให้ปิดตัวเลือกนี้แล้วปิด Notepad++ ใหม่อีกครั้ง</li>
+</ol>
+</div>
+<br>
+
+<div class="feature-item">
+<h3>การสลับระหว่างหน้าต่าง Notepad++</h3>
+<br>
+<p>Alt+` จะไปยังหน้าต่าง Notepad++ ถัดไป และ Alt+Shift+` จะไปยังหน้าต่างก่อนหน้า โดยจะวนรอบเมื่อถึงหน้าต่างสุดท้ายหรือแรกสุด หากมีหน้าต่าง Notepad++ เปิดอยู่เพียงหน้าต่างเดียว NVDA จะอ่านว่า "No other Notepad++ window" หน้าต่างที่ย่อเก็บไว้จะถูกเรียกคืนขึ้นมาเมื่อคุณสลับไปหามัน</p>
+</div>
+<br>
+
+<div class="feature-item">
+<h3>การอ่านข้อมูลแท็บและบรรทัด (Spoken Tab and Line Information)</h3>
+<br>
+<p>ตัวเลือกเหล่านี้อยู่ในกลุ่ม Announcements โดยทั้งหมดปิดเป็นค่าเริ่มต้น</p>
+<br>
+<ul>
+<li><b>Say new tab when closing a tab:</b> หลังจากปิดแท็บ NVDA จะอ่านเช่น "Now on notes.txt, tab 2 of 5"</li>
+<li><b>Say tab number on switch:</b> เมื่อเปลี่ยนแท็บ NVDA จะอ่านเช่น "Tab 2 of 5"</li>
+<li><b>Say line number, Say indent level, Say column:</b> เมื่อเลื่อนไปยังบรรทัดใหม่ NVDA จะอ่านข้อมูลที่คุณเลือก เช่น "line 12, indent 2, column 5" บรรทัดที่ไม่มีการเยื้องจะอ่านว่า "no indent"</li>
+<li><b>Mouse tracking:</b> เมื่อปิดไว้ NVDA จะไม่อ่านสิ่งที่อยู่ใต้ตัวชี้เมาส์ใน Notepad++ ช่วยลดโอกาสที่ NVDA จะทำงานสะดุดกับหน้าต่างแก้ไขข้อความ</li>
+</ul>
+<br>
+<p>คุณยังสามารถถามข้อมูลเหล่านี้ได้ทุกเมื่อด้วยคำสั่ง 4 รายการที่ยังไม่ได้กำหนดปุ่มลัด (ดูหัวข้อปุ่มลัด)</p>
+</div>
+<br>
+
+<div class="feature-item">
+<h3>การเลื่อนทีละคำภาษาไทยและ CJK (Thai and CJK Word Movement)</h3>
+<br>
+<p>ภาษาไทย จีน ญี่ปุ่น และเกาหลี เขียนติดกันโดยไม่มีช่องว่าง ดังนั้นปกติ Ctrl+Right Arrow และ Ctrl+Left Arrow จึงมักกระโดดข้ามไปทั้งวลี เมื่อเปิด "Move by word in Thai and CJK" การกดแต่ละครั้งจะเลือกและอ่านทีละคำได้อย่างแม่นยำ ตัวเลือกนี้ปิดเป็นค่าเริ่มต้น</p>
+<br>
+<ol>
+<li>เปิด "Move by word in Thai and CJK" ในเมนูหรือในการตั้งค่า</li>
+<li>วางเคอร์เซอร์ในบรรทัดที่มีข้อความภาษาไทยหรือ CJK</li>
+<li>กด Ctrl+Right Arrow คำถัดไปจะถูกเลือกและอ่านออกเสียง</li>
+<li>กดต่อไปเพื่อเลื่อนทีละคำ เมื่อถึงท้ายบรรทัด คำแรกของบรรทัดถัดไปจะถูกเลือก Ctrl+Left Arrow ทำงานแบบเดียวกันในทิศทางย้อนกลับ</li>
+</ol>
+<br>
+<p>หากไม่สามารถใช้ระบบตัดคำบนคอมพิวเตอร์ของคุณได้ ปุ่มเหล่านี้จะทำงานเป็นการเลื่อนคำแบบปกติของ Notepad++</p>
+</div>
+<br>
+
+<div class="feature-item">
+<h3>การกระโดดทีละประโยค (Sentence Jump)</h3>
+<br>
+<p>ขณะที่เปิดใช้งานการเลื่อนทีละคำ ให้กด Ctrl+Right Arrow สองครั้งติดกันเพื่อกระโดดไปยังจุดเริ่มต้นของประโยคถัดไป หรือกด Ctrl+Left Arrow สองครั้งติดกันเพื่อกระโดดไปยังจุดเริ่มต้นของประโยคก่อนหน้า ประโยคจะถูกอ่านออกเสียง และเมื่อถึงขอบบรรทัด การกระโดดจะต่อเนื่องไปยังบรรทัดข้างเคียง ฟีเจอร์นี้ทำงานร่วมกับตัวเลือก "Jump by sentence when Ctrl+Left/Right is pressed twice" ซึ่งเปิดเป็นค่าเริ่มต้น</p>
+<br>
+<p>ส่วนเสริมจะตรวจสอบตัวอักษรในบรรทัดและเลือกใช้กฎที่เหมาะสมโดยอัตโนมัติ:</p>
+<ul>
+<li><b>ภาษาที่มีการเว้นวรรค เช่น ภาษาอังกฤษ:</b> ประโยคจะจบที่ . ! หรือ ? ตามด้วยช่องว่าง เครื่องหมายมหัพภาค (.) จะไม่จบประโยคหากอยู่หลังคำย่อ (รายการเริ่มต้นคือ Mr, Ms, Mrs, Dr, St, Prof, Sr, Jr, vs, etc, e.g, i.e), หลังตัวพิมพ์ใหญ่ตัวเดียว หรือเมื่อคำถัดไปขึ้นต้นด้วยตัวพิมพ์เล็ก</li>
+<li><b>ภาษาไทย:</b> ประโยคแยกกันด้วยช่องว่าง ส่วนที่มีความยาวน้อยกว่าสองคำจะถูกรวมเข้ากับส่วนถัดไป คำลงท้ายสุภาพ เช่น ค่ะ และ ครับ จะอยู่รวมกับประโยคก่อนหน้า และคำขึ้นต้น เช่น คุณคะ และ คุณครับ จะรวมเข้ากับประโยคถัดไป</li>
+<li><b>ภาษาจีน ญี่ปุ่น และเกาหลี:</b> ประโยคจะจบที่ 。！？ หรือ . ! ?</li>
+</ul>
+<br>
+<p><b>วิธีเปลี่ยนกฎการแบ่งประโยค:</b></p>
+<ol>
+<li>เปิดการตั้งค่าด้วยการกด Alt+Windows+P สามครั้ง แล้วไปที่กลุ่ม Sentence jump</li>
+<li>ใน "Rules for" เลือก Languages with spaces, Thai หรือ Chinese, Japanese and Korean</li>
+<li>แก้ไขช่องต่าง ๆ ได้แก่: เครื่องหมายจบประโยค, เครื่องหมายปิดที่อนุญาตหลังเครื่องหมายจบประโยค, คำย่อที่ไม่ถือว่าจบประโยค, คำหรือส่วนที่รวมเข้ากับประโยคถัดไป, คำหรือส่วนที่รวมเข้ากับประโยคก่อนหน้า และความยาวประโยคที่สั้นที่สุด (เป็นจำนวนคำหรือจำนวนตัวอักษร) การใส่ 1 ในช่องความยาวประโยคที่สั้นที่สุดจะปิดการรวมประโยค</li>
+<li>ช่องที่ไม่เกี่ยวข้องกับภาษาที่เลือกจะถูกทำให้เป็นสีเทา แต่ละภาษาจะเก็บค่าแยกกัน</li>
+<li>กด OK เพื่อบันทึก</li>
+</ol>
+</div>
+<br>
+
+<div class="feature-item">
+<h3>แก้ไขบรรทัดว่างสุดท้าย (Fix Last Blank Line)</h3>
+<br>
+<p>เมื่อไฟล์ลงท้ายด้วยบรรทัดว่าง เคอร์เซอร์ตรวจสอบ (review cursor) ปกติจะไม่สามารถเลื่อนไปถึงได้ เนื่องจาก NVDA ปฏิเสธที่จะก้าวจากบรรทัดข้อความสุดท้ายไปยังบรรทัดว่าง เมื่อเปิดใช้งานตัวเลือกนี้ (ค่าเริ่มต้น) การกด Numpad 9 บนผังเดสก์ท็อป หรือ NVDA+Down Arrow บนผังแล็ปท็อป จะพาเคอร์เซอร์ตรวจสอบไปยังบรรทัดว่างสุดท้ายนั้นและอ่านออกมา</p>
+</div>
+<br>
+
+<div class="feature-item">
+<h3>การตั้งค่า (Settings)</h3>
+<br>
+<p>เปิดการตั้งค่าด้วยการกด Alt+Windows+P สามครั้ง หรือหา Absolute Notepad++ ในกล่องโต้ตอบการตั้งค่าของ NVDA ภายในหน้านี้ประกอบด้วย:</p>
+<br>
+<ul>
+<li>Enable Absolute Notepad++</li>
+<li>Fix slow file open</li>
+<li>Fix last blank line (numpad 9)</li>
+<li>Move by word in Thai and CJK (Ctrl+Left/Right)</li>
+<li>กลุ่ม Sentence jump พร้อมกฎที่อธิบายไว้ข้างต้น</li>
+<li>กลุ่ม Bookmarks: Say bookmarks และ On jump, say (Bookmark number หรือ Line text)</li>
+<li>Say line commands</li>
+<li>กลุ่ม Last position: Remember last position, On open, say (Line number หรือ Nothing), Say first line on open, Skip if Notepad++ keeps its session</li>
+<li>กลุ่ม Saving: Save when closing, Save every few minutes, Minutes</li>
+<li>กลุ่ม Tabs: Keep newest tab only, Each file in its own window</li>
+<li>กลุ่ม Announcements: Say new tab when closing a tab, Say tab number on switch, Say line number, Say indent level, Say column, Mouse tracking</li>
+</ul>
+<br>
+<p>ตัวเลือกของคุณจะถูกบันทึกไว้ในโฟลเดอร์ ChaiChaimee ภายในโฟลเดอร์การตั้งค่า NVDA ของคุณ</p>
+</div>
+
+<br><br>
+<h2>สนับสนุนผู้พัฒนา</h2>
+    <p>หากเครื่องมือนี้ช่วยให้ชีวิตคุณง่ายขึ้น สามารถร่วมสนับสนุนการอัปเดตครั้งต่อไปได้ด้วยการบริจาคเล็ก ๆ น้อย ๆ</p>
+<br>
+<p>
+  <a href="https://buy.stripe.com/dRm9AU1xQ3Ds22N6VK1VK01">
+    <img src="https://img.shields.io/badge/Donate-Support%20Me-blue?style=for-the-badge&logo=stripe" alt="สนับสนุนฉัน">
+  </a>
+</p>
+<br>
+<p>การสนับสนุนของคุณมีความหมายอย่างยิ่ง มาร่วมสร้างสิ่งดี ๆ ไปด้วยกัน</p>
+<br>
+  <div class="footer-note">
+<p>&copy; 2026 Chai Chaimee NVDA Add-on เผยแพร่ภายใต้สัญญาอนุญาต GNU GPL</p>
+</div>
+
+</div> <!-- End container -->
+</body>
+</html>
+```[cite: 1]

@@ -13,7 +13,7 @@ import wx
 from gui.settingsDialogs import NVDASettingsDialog
 from scriptHandler import script
 
-from . import menuDialog, nppTools
+from . import menuDialog, nppTools, settingsStore
 from .settingsPanel import AbsoluteNotepadPlusPlusPanel
 
 addonHandler.initTranslation()
@@ -54,18 +54,37 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 		foundScript = super().getScript(gesture)
 		if foundScript is not None and _focusedNotepadModule() is None:
 			return None
+		if foundScript is not None and not settingsStore.get("addonEnabled"):
+			# Only the switch itself stays active so the add-on can be turned on again.
+			return foundScript if getattr(foundScript, "__name__", "") == "script_menuOrSettings" else None
 		return foundScript
 
-	@script(description=_("Opens the menu, or the settings when pressed twice"), gesture="kb:alt+windows+p")
+	@script(
+		description=_("Opens the menu; pressed twice, switches the add-on on or off; pressed three times, opens the settings"),
+		gesture="kb:alt+windows+p",
+	)
 	def script_menuOrSettings(self, gesture):
 		if self._menuTimer is not None:
 			self._menuTimer.Stop()
 			self._menuTimer = None
-		if scriptHandler.getLastScriptRepeatCount() >= 1:
+		repeatCount = scriptHandler.getLastScriptRepeatCount()
+		if repeatCount >= 2:
 			wx.CallAfter(menuDialog.openSettings)
 			return
 		delay = config.conf["keyboard"]["multiPressTimeout"] + TAP_MARGIN_MS
+		if repeatCount == 1:
+			self._menuTimer = core.callLater(delay, self._toggleAddon)
+			return
 		self._menuTimer = core.callLater(delay, self._openMenu, winUser.getForegroundWindow())
+
+	def _toggleAddon(self):
+		self._menuTimer = None
+		isEnabled = not settingsStore.get("addonEnabled")
+		settingsStore.update({"addonEnabled": isEnabled})
+		appModule = _focusedNotepadModule()
+		if appModule is not None and hasattr(appModule, "onEnabledChanged"):
+			appModule.onEnabledChanged(isEnabled)
+		ui.message(_("Absolute Notepad++ on") if isEnabled else _("Absolute Notepad++ off"))
 
 	def _openMenu(self, returnWindow):
 		self._menuTimer = None

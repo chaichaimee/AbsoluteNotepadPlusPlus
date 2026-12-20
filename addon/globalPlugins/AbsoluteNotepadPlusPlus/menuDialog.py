@@ -16,10 +16,12 @@ FIRST_ITEM_DELAY_MS = 150
 ACTION_DELAY_MS = 300
 
 TOGGLE_ITEMS = (
+	("addonEnabled", _("Absolute Notepad++")),
 	("sayLineNumber", _("Say line number")),
 	("sayIndentLevel", _("Say indent level")),
 	("sayColumn", _("Say column")),
 	("bookmarkSpeech", _("Say bookmarks")),
+	("sayLineCommands", _("Say line commands")),
 	("sayTabStatus", _("Say tab number on switch")),
 	("mouseTracking", _("Mouse tracking")),
 	("sayTabAfterClose", _("Say new tab when closing a tab")),

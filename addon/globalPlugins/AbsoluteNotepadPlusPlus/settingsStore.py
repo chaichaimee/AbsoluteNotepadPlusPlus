@@ -6,12 +6,16 @@ import os
 import globalVars
 from logHandler import log
 
+from . import sentenceRules
+
 ADDON_NAME = "AbsoluteNotepadPlusPlus"
 SETTINGS_FILE_NAME = "AbsoluteNotepadPlusPlus_settings.json"
 
 DEFAULTS = {
+	"addonEnabled": True,
 	"fixSlowOpen": True,
 	"bookmarkSpeech": True,
+	"sayLineCommands": True,
 	"bookmarkJumpSays": "number",
 	"rememberPosition": True,
 	"positionSays": "line",
@@ -31,6 +35,8 @@ DEFAULTS = {
 	"mouseTracking": False,
 	"fixLastBlankLine": True,
 	"moveByWordCjk": False,
+	"sentenceJump": True,
+	"sentenceRules": sentenceRules.defaultRules(),
 }
 
 MINUTE_CHOICES = (1, 2, 3, 5, 10, 15, 30)
@@ -56,6 +62,8 @@ def _isValid(name, value):
 		return isinstance(value, int) and not isinstance(value, bool) and value in MINUTE_CHOICES
 	if name in CHOICE_VALUES:
 		return value in CHOICE_VALUES[name]
+	if name == "sentenceRules":
+		return isinstance(value, dict)
 	return isinstance(value, bool)
 
 
@@ -71,6 +79,7 @@ def _readFromDisk():
 	for name in DEFAULTS:
 		if name in stored and _isValid(name, stored[name]):
 			values[name] = stored[name]
+	values["sentenceRules"] = sentenceRules.sanitize(values["sentenceRules"])
 	return values
 
 
@@ -87,7 +96,7 @@ def update(newValues):
 		_values = _readFromDisk()
 	for name, value in newValues.items():
 		if name in DEFAULTS and _isValid(name, value):
-			_values[name] = value
+			_values[name] = sentenceRules.sanitize(value) if name == "sentenceRules" else value
 	tempPath = settingsPath() + ".tmp"
 	try:
 		os.makedirs(dataDirectory(), exist_ok=True)

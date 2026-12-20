@@ -1,0 +1,268 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: AbsoluteNotepadPlusPlus 2027.1.0\n"
+"Report-Msgid-Bugs-To: chaicm75@gmail.com\n"
+"POT-Creation-Date: 2026-12-17 11:53+0700\n"
+"PO-Revision-Date: \n"
+"Last-Translator: chaiBot and Malee Yamazaki\n"
+"Language-Team: Hindi\n"
+"Language: hi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: ChaiBot Addon\n"
+
+#: settingsPanel.py:166
+msgid "Abbreviations that do not end a sentence, separated by spaces:"
+msgstr "संक्षिप्त शब्द जो वाक्य समाप्त नहीं करते, रिक्त स्थान से अलग किए गए:"
+
+#: addonCore.py:33
+#: menuDialog.py:19
+#: settingsPanel.py:16
+msgid "Absolute Notepad++"
+msgstr "एब्सोल्यूट नोटपैड++"
+
+#: addonCore.py:87
+msgid "Absolute Notepad++ off"
+msgstr "एब्सोल्यूट नोटपैड++ बंद"
+
+#: addonCore.py:87
+msgid "Absolute Notepad++ on"
+msgstr "एब्सोल्यूट नोटपैड++ चालू"
+
+#: settingsPanel.py:118
+msgid "Announcements"
+msgstr "घोषणाएँ"
+
+#: settingsPanel.py:50
+msgid "Bookmark number"
+msgstr "बुकमार्क संख्या"
+
+#: settingsPanel.py:39
+msgid "Bookmarks"
+msgstr "बुकमार्क"
+
+#: settingsPanel.py:157
+msgid "Chinese, Japanese and Korean"
+msgstr "चीनी, जापानी और कोरियाई"
+
+#: settingsPanel.py:165
+msgid "Closing marks allowed after an end mark:"
+msgstr "अंत चिह्न के बाद अनुमत समाप्ति चिह्न:"
+
+#: menuDialog.py:33
+#: settingsPanel.py:114
+msgid "Each file in its own window"
+msgstr "प्रत्येक फ़ाइल अपनी अलग विंडो में"
+
+#: settingsPanel.py:21
+msgid "Enable Absolute Notepad++"
+msgstr "एब्सोल्यूट नोटपैड++ सक्षम करें"
+
+#: menuDialog.py:29
+msgid "Fix last blank line"
+msgstr "अंतिम रिक्त पंक्ति ठीक करें"
+
+#: settingsPanel.py:29
+msgid "Fix last blank line (numpad 9)"
+msgstr "अंतिम रिक्त पंक्ति ठीक करें (नंबरपैड 9)"
+
+#: menuDialog.py:34
+#: settingsPanel.py:25
+msgid "Fix slow file open"
+msgstr "धीमी फ़ाइल ओपन ठीक करें"
+
+#: settingsPanel.py:146
+msgid "Jump by sentence when Ctrl+Left/Right is pressed twice"
+msgstr "जब Ctrl+Left/Right दो बार दबाया जाए तो वाक्य द्वारा कूदें"
+
+#: menuDialog.py:32
+#: settingsPanel.py:110
+msgid "Keep newest tab only"
+msgstr "केवल सबसे नया टैब रखें"
+
+#: settingsPanel.py:155
+msgid "Languages with spaces, such as English"
+msgstr "रिक्त स्थान वाली भाषाएँ, जैसे अंग्रेज़ी"
+
+#: settingsPanel.py:59
+msgid "Last position"
+msgstr "अंतिम स्थिति"
+
+#: settingsPanel.py:70
+msgid "Line number"
+msgstr "पंक्ति संख्या"
+
+#: settingsPanel.py:50
+msgid "Line text"
+msgstr "पंक्ति पाठ"
+
+#: settingsPanel.py:97
+msgid "Minutes:"
+msgstr "मिनट:"
+
+#: menuDialog.py:26
+#: settingsPanel.py:129
+msgid "Mouse tracking"
+msgstr "माउस ट्रैकिंग"
+
+#: menuDialog.py:28
+msgid "Move by word in Thai and CJK"
+msgstr "थाई और CJK में शब्द के अनुसार जाएं"
+
+#: settingsPanel.py:33
+msgid "Move by word in Thai and CJK (Ctrl+Left/Right)"
+msgstr "थाई और CJK में शब्द के अनुसार जाएं (Ctrl+Left/Right)"
+
+#: addonCore.py:104
+msgid "No other Notepad++ window"
+msgstr "कोई अन्य नोटपैड++ विंडो नहीं"
+
+#: settingsPanel.py:70
+msgid "Nothing"
+msgstr "कुछ नहीं"
+
+#: settingsPanel.py:48
+msgid "On jump, say:"
+msgstr "जंप करने पर बोलें:"
+
+#: settingsPanel.py:68
+msgid "On open, say:"
+msgstr "खुलने पर बोलें:"
+
+#: addonCore.py:63
+msgid "Opens the menu; pressed twice, switches the add-on on or off; pressed three times, opens the settings"
+msgstr "मेनू खोलता है; दो बार दबाने पर, ऐड-ऑन को चालू या बंद करता है; तीन बार दबाने पर, सेटिंग्स खोलता है"
+
+#: menuDialog.py:30
+#: settingsPanel.py:64
+msgid "Remember last position"
+msgstr "अंतिम स्थिति याद रखें"
+
+#: settingsPanel.py:152
+msgid "Rules for:"
+msgstr "इसके लिए नियम:"
+
+#: settingsPanel.py:93
+msgid "Save every few minutes"
+msgstr "हर कुछ मिनट में सहेजें"
+
+#: menuDialog.py:31
+#: settingsPanel.py:89
+msgid "Save when closing"
+msgstr "बंद करने पर सहेजें"
+
+#: settingsPanel.py:84
+msgid "Saving"
+msgstr "सहेजा जा रहा है"
+
+#: menuDialog.py:23
+#: settingsPanel.py:44
+msgid "Say bookmarks"
+msgstr "बुकमार्क बोलें"
+
+#: menuDialog.py:22
+#: settingsPanel.py:128
+msgid "Say column"
+msgstr "कॉलम बोलें"
+
+#: settingsPanel.py:76
+msgid "Say first line on open"
+msgstr "खुलने पर पहली लाइन बोलें"
+
+#: menuDialog.py:21
+#: settingsPanel.py:127
+msgid "Say indent level"
+msgstr "इंडेंट स्तर बोलें"
+
+#: menuDialog.py:24
+#: settingsPanel.py:56
+msgid "Say line commands"
+msgstr "लाइन कमांड बोलें"
+
+#: menuDialog.py:20
+#: settingsPanel.py:126
+msgid "Say line number"
+msgstr "लाइन नंबर बोलें"
+
+#: menuDialog.py:27
+#: settingsPanel.py:124
+msgid "Say new tab when closing a tab"
+msgstr "टैब बंद करते समय नया टैब बोलें"
+
+#: menuDialog.py:25
+#: settingsPanel.py:125
+msgid "Say tab number on switch"
+msgstr "स्विच करने पर टैब संख्या बोलें"
+
+#: addonCore.py:122
+msgid "Says line number, indent level and column"
+msgstr "पंक्ति संख्या, इंडेंट स्तर और कॉलम बोलता है"
+
+#: addonCore.py:118
+msgid "Says the column"
+msgstr "कॉलम बोलता है"
+
+#: addonCore.py:114
+msgid "Says the indent level"
+msgstr "इंडेंट स्तर बोलता है"
+
+#: addonCore.py:110
+msgid "Says the line number"
+msgstr "पंक्ति संख्या बोलता है"
+
+#: settingsPanel.py:164
+msgid "Sentence end marks:"
+msgstr "वाक्य अंत चिह्न:"
+
+#: settingsPanel.py:141
+msgid "Sentence jump"
+msgstr "वाक्य कूद"
+
+#: menuDialog.py:61
+msgid "Settings"
+msgstr "सेटिंग्ज़"
+
+#: settingsPanel.py:174
+msgid "Shortest sentence in characters (1 turns merging off):"
+msgstr "वर्णों में सबसे छोटा वाक्य (1 विलय बंद करता है):"
+
+#: settingsPanel.py:173
+msgid "Shortest sentence in words (1 turns merging off):"
+msgstr "शब्दों में सबसे छोटा वाक्य (1 विलय बंद करता है):"
+
+#: settingsPanel.py:80
+msgid "Skip if Notepad++ keeps its session"
+msgstr "यदि नोटपैड++ अपना सत्र रखता है तो छोड़ें"
+
+#: addonCore.py:93
+msgid "Switches to the next Notepad++ window"
+msgstr "अगले नोटपैड++ विंडो पर स्विच करता है"
+
+#: addonCore.py:97
+msgid "Switches to the previous Notepad++ window"
+msgstr "पिछले नोटपैड++ विंडो पर स्विच करता है"
+
+#: settingsPanel.py:105
+msgid "Tabs"
+msgstr "टैब"
+
+#: settingsPanel.py:156
+msgid "Thai"
+msgstr "थाई"
+
+#: settingsPanel.py:167
+msgid "Words or segments that join the next sentence, separated by spaces:"
+msgstr "अगले वाक्य से जुड़ने वाले शब्द या खंड, जिन्हें रिक्त"
+
+#: settingsPanel.py:168
+msgid "Words or segments that join the previous sentence, separated by spaces:"
+msgstr "पिछले वाक्य से जुड़ने वाले शब्द या खंड, जिन्हें रिक्त"
+
+#: menuDialog.py:39
+msgid "off"
+msgstr "बंद"
+
+#: menuDialog.py:39
+msgid "on"
+msgstr "चालू"

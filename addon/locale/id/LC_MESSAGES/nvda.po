@@ -1,0 +1,270 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: AbsoluteNotepadPlusPlus 2027.1.0\n"
+"Report-Msgid-Bugs-To: chaicm75@gmail.com\n"
+"POT-Creation-Date: 2026-12-17 11:53+0700\n"
+"PO-Revision-Date: \n"
+"Last-Translator: chaiBot and Malee Yamazaki\n"
+"Language-Team: Indonesian\n"
+"Language: id\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: ChaiBot Addon\n"
+
+#: settingsPanel.py:166
+msgid "Abbreviations that do not end a sentence, separated by spaces:"
+msgstr "Singkatan yang tidak mengakhiri kalimat, dipisahkan dengan spasi:"
+
+#: addonCore.py:33
+#: menuDialog.py:19
+#: settingsPanel.py:16
+# keep-identical
+msgid "Absolute Notepad++"
+msgstr "Absolute Notepad++"
+
+#: addonCore.py:87
+msgid "Absolute Notepad++ off"
+msgstr "Absolute Notepad++ nonaktif"
+
+#: addonCore.py:87
+msgid "Absolute Notepad++ on"
+msgstr "Absolute Notepad++ aktif"
+
+#: settingsPanel.py:118
+msgid "Announcements"
+msgstr "Pengumuman"
+
+#: settingsPanel.py:50
+msgid "Bookmark number"
+msgstr "Nomor penanda buku"
+
+#: settingsPanel.py:39
+msgid "Bookmarks"
+msgstr "Penanda buku"
+
+#: settingsPanel.py:157
+msgid "Chinese, Japanese and Korean"
+msgstr "China, Jepang, dan Korea"
+
+#: settingsPanel.py:165
+msgid "Closing marks allowed after an end mark:"
+msgstr "Tanda penutup diperbolehkan setelah tanda akhir:"
+
+#: menuDialog.py:33
+#: settingsPanel.py:114
+msgid "Each file in its own window"
+msgstr "Setiap berkas di jendelanya sendiri"
+
+#: settingsPanel.py:21
+msgid "Enable Absolute Notepad++"
+msgstr "Aktifkan Absolute Notepad++"
+
+#: menuDialog.py:29
+msgid "Fix last blank line"
+msgstr "Perbaiki baris kosong terakhir"
+
+#: settingsPanel.py:29
+msgid "Fix last blank line (numpad 9)"
+msgstr "Perbaiki baris kosong terakhir (numpad 9)"
+
+#: menuDialog.py:34
+#: settingsPanel.py:25
+msgid "Fix slow file open"
+msgstr "Perbaiki pembukaan berkas lambat"
+
+#: settingsPanel.py:146
+msgid "Jump by sentence when Ctrl+Left/Right is pressed twice"
+msgstr "Loncat per kalimat saat Ctrl+Kiri/Kanan ditekan dua kali"
+
+#: menuDialog.py:32
+#: settingsPanel.py:110
+msgid "Keep newest tab only"
+msgstr "Pertahankan tab terbaru saja"
+
+#: settingsPanel.py:155
+msgid "Languages with spaces, such as English"
+msgstr "Bahasa dengan spasi, seperti bahasa Inggris"
+
+#: settingsPanel.py:59
+msgid "Last position"
+msgstr "Posisi terakhir"
+
+#: settingsPanel.py:70
+msgid "Line number"
+msgstr "Nomor baris"
+
+#: settingsPanel.py:50
+msgid "Line text"
+msgstr "Teks baris"
+
+#: settingsPanel.py:97
+msgid "Minutes:"
+msgstr "Menit:"
+
+#: menuDialog.py:26
+#: settingsPanel.py:129
+msgid "Mouse tracking"
+msgstr "Pelacakan tetikus"
+
+#: menuDialog.py:28
+msgid "Move by word in Thai and CJK"
+msgstr "Pindah per kata dalam bahasa Thai dan CJK"
+
+#: settingsPanel.py:33
+msgid "Move by word in Thai and CJK (Ctrl+Left/Right)"
+msgstr "Pindah per kata dalam bahasa Thai dan CJK (Ctrl+Kiri/Kanan)"
+
+#: addonCore.py:104
+msgid "No other Notepad++ window"
+msgstr "Tidak ada jendela Notepad++ lain"
+
+#: settingsPanel.py:70
+msgid "Nothing"
+msgstr "Tidak ada"
+
+#: settingsPanel.py:48
+msgid "On jump, say:"
+msgstr "Saat melompat, ucapkan:"
+
+#: settingsPanel.py:68
+msgid "On open, say:"
+msgstr "Saat membuka, ucapkan:"
+
+#: addonCore.py:63
+msgid "Opens the menu; pressed twice, switches the add-on on or off; pressed three times, opens the settings"
+msgstr "Membuka menu; ditekan dua kali, mengaktifkan atau menonaktifkan pengaya; ditekan tiga kali, membuka pengaturan"
+
+#: menuDialog.py:30
+#: settingsPanel.py:64
+msgid "Remember last position"
+msgstr "Ingat posisi terakhir"
+
+#: settingsPanel.py:152
+msgid "Rules for:"
+msgstr "Aturan untuk:"
+
+#: settingsPanel.py:93
+msgid "Save every few minutes"
+msgstr "Simpan setiap beberapa menit"
+
+#: menuDialog.py:31
+#: settingsPanel.py:89
+msgid "Save when closing"
+msgstr "Simpan saat menutup"
+
+#: settingsPanel.py:84
+msgid "Saving"
+msgstr "Menyimpan"
+
+#: menuDialog.py:23
+#: settingsPanel.py:44
+msgid "Say bookmarks"
+msgstr "Ucapkan penanda buku"
+
+#: menuDialog.py:22
+#: settingsPanel.py:128
+msgid "Say column"
+msgstr "Ucapkan kolom"
+
+#: settingsPanel.py:76
+msgid "Say first line on open"
+msgstr "Ucapkan baris pertama saat membuka"
+
+#: menuDialog.py:21
+#: settingsPanel.py:127
+msgid "Say indent level"
+msgstr "Ucapkan tingkat indentasi"
+
+#: menuDialog.py:24
+#: settingsPanel.py:56
+msgid "Say line commands"
+msgstr "Ucapkan perintah baris"
+
+#: menuDialog.py:20
+#: settingsPanel.py:126
+msgid "Say line number"
+msgstr "Ucapkan nomor baris"
+
+#: menuDialog.py:27
+#: settingsPanel.py:124
+msgid "Say new tab when closing a tab"
+msgstr "Ucapkan tab baru saat menutup tab"
+
+#: menuDialog.py:25
+#: settingsPanel.py:125
+msgid "Say tab number on switch"
+msgstr "Ucapkan nomor tab saat beralih"
+
+#: addonCore.py:122
+msgid "Says line number, indent level and column"
+msgstr "Menyebutkan nomor baris, tingkat indentasi, dan kolom"
+
+#: addonCore.py:118
+msgid "Says the column"
+msgstr "Menyebutkan kolom"
+
+#: addonCore.py:114
+msgid "Says the indent level"
+msgstr "Menyebutkan tingkat indentasi"
+
+#: addonCore.py:110
+msgid "Says the line number"
+msgstr "Menyebutkan nomor baris"
+
+#: settingsPanel.py:164
+msgid "Sentence end marks:"
+msgstr "Tanda akhir kalimat:"
+
+#: settingsPanel.py:141
+msgid "Sentence jump"
+msgstr "Lompat kalimat"
+
+#: menuDialog.py:61
+msgid "Settings"
+msgstr "Pengaturan"
+
+#: settingsPanel.py:174
+msgid "Shortest sentence in characters (1 turns merging off):"
+msgstr "Kalimat terpendek dalam karakter (angka 1 mematikan penggabungan):"
+
+#: settingsPanel.py:173
+msgid "Shortest sentence in words (1 turns merging off):"
+msgstr "Kalimat terpendek dalam kata (angka 1 mematikan penggabungan):"
+
+#: settingsPanel.py:80
+msgid "Skip if Notepad++ keeps its session"
+msgstr "Lewati jika Notepad++ menyimpan sesinya"
+
+#: addonCore.py:93
+msgid "Switches to the next Notepad++ window"
+msgstr "Beralih ke jendela Notepad++ berikutnya"
+
+#: addonCore.py:97
+msgid "Switches to the previous Notepad++ window"
+msgstr "Beralih ke jendela Notepad++ sebelumnya"
+
+#: settingsPanel.py:105
+msgid "Tabs"
+msgstr "Tab"
+
+#: settingsPanel.py:156
+# keep-identical
+msgid "Thai"
+msgstr "Thai"
+
+#: settingsPanel.py:167
+msgid "Words or segments that join the next sentence, separated by spaces:"
+msgstr "Kata atau segmen yang menggabungkan kalimat berikutnya, dipisahkan dengan spasi:"
+
+#: settingsPanel.py:168
+msgid "Words or segments that join the previous sentence, separated by spaces:"
+msgstr "Kata atau segmen yang menggabungkan kalimat sebelumnya, dipisahkan dengan spasi:"
+
+#: menuDialog.py:39
+msgid "off"
+msgstr "mati"
+
+#: menuDialog.py:39
+msgid "on"
+msgstr "nyala"
